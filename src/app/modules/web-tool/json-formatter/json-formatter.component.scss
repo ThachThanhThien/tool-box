@@ -96,6 +96,16 @@
 }
 
 .tree-viewer-box {
+  --ngx-json-key: var(--text-primary);
+  --ngx-json-separator: var(--text-secondary);
+  --ngx-json-string: var(--code-string);
+  --ngx-json-number: var(--code-number);
+  --ngx-json-boolean: var(--code-boolean);
+  --ngx-json-object: var(--text-secondary);
+  --ngx-json-array: var(--text-secondary);
+  --ngx-json-null: var(--text-primary);
+  --ngx-json-null-bg: var(--bg-surface-active);
+
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
@@ -105,6 +115,25 @@
   overflow-y: auto;
   font-family: var(--font-mono);
   font-size: 13px;
+
+  // The library's height: 100% + overflow: hidden clips long JSON, so this box never scrolls.
+  ::ng-deep {
+    .ngx-json-viewer {
+      height: auto;
+      overflow: visible;
+    }
+
+    // Deeply nested rows scroll sideways instead of squeezing down to nothing.
+    .segment-main {
+      min-width: 200px;
+    }
+
+    // A collapsed row previews its whole subtree on one line, which must not widen the box.
+    .segment-main.expandable:not(.expanded) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
 }
 
 .empty-output-box {

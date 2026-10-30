@@ -61,6 +61,9 @@ body.theme-dark {
   --error-subtle: rgba(244, 63, 94, 0.15);
 
   --code-bg: #0b1120;
+  --code-string: #fb7185;
+  --code-number: #2dd4bf;
+  --code-boolean: #c084fc;
 }
 
 body.theme-light {
@@ -114,6 +117,9 @@ body.theme-light {
   --error-subtle: rgba(225, 29, 72, 0.1);
 
   --code-bg: #f8fafc;
+  --code-string: #be123c;
+  --code-number: #0f766e;
+  --code-boolean: #7e22ce;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
