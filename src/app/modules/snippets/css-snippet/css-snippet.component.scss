@@ -1,7 +1,7 @@
 .category-tabs {
   .cat-btn {
     background: var(--bg-surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-default);
     color: var(--text-secondary);
     padding: 8px 16px;
     font-size: 13px;
@@ -16,7 +16,7 @@
       font-size: 11px;
       padding: 1px 6px;
       border-radius: 999px;
-      background: var(--bg-surface-elevated);
+      background: var(--bg-input);
       color: var(--text-muted);
       margin-left: 6px;
     }
@@ -33,7 +33,7 @@
 
       .count-pill {
         background: var(--accent);
-        color: #ffffff;
+        color: var(--on-accent);
       }
     }
   }
@@ -55,7 +55,7 @@
 }
 
 .card-header-bar {
-  background: var(--bg-surface-elevated);
+  background: var(--bg-input);
 
   .snippet-tag {
     font-size: 12px;
@@ -72,7 +72,7 @@
   justify-content: center;
   border-radius: var(--radius-sm);
   background: transparent;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   color: var(--text-muted);
   cursor: pointer;
   font-size: 11px;
@@ -88,7 +88,7 @@
 .preview-stage {
   min-height: 140px;
   cursor: pointer;
-  background: repeating-conic-gradient(var(--bg-surface-elevated) 0% 25%, var(--bg-surface) 0% 50%) 50% / 16px 16px;
+  background: repeating-conic-gradient(var(--bg-input) 0% 25%, var(--bg-surface) 0% 50%) 50% / 16px 16px;
   position: relative;
   overflow: hidden;
 
@@ -100,7 +100,7 @@
 }
 
 .card-footer-bar {
-  background: var(--bg-surface-elevated);
+  background: var(--bg-input);
 }
 
 .action-btn {
@@ -108,7 +108,7 @@
   align-items: center;
   gap: 5px;
   background: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   color: var(--text-primary);
   font-size: 12px;
   font-weight: 500;
@@ -123,15 +123,15 @@
   }
 
   &.copied {
-    background: var(--emerald-subtle);
-    border-color: var(--emerald);
-    color: var(--emerald);
+    background: var(--success-subtle);
+    border-color: var(--success);
+    color: var(--success);
   }
 }
 
 .sub-btn {
   background: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   color: var(--text-muted);
   font-size: 11px;
   font-weight: 600;
@@ -146,7 +146,7 @@
   }
 
   &.copied {
-    border-color: var(--emerald);
-    color: var(--emerald);
+    border-color: var(--success);
+    color: var(--success);
   }
 }

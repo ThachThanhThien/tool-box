@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { CurrentTimeComponent } from './current-time.component';
 
@@ -8,7 +9,8 @@ describe('CurrentTimeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CurrentTimeComponent]
+      imports: [CurrentTimeComponent],
+      providers: [provideRouter([])]
     })
     .compileComponents();
     

@@ -1,9 +1,4 @@
-<app-page-header
-  header="JavaScript Sandbox"
-  category="Playground &amp; Code"
-  description="Interactive JavaScript scratchpad with live in-browser execution and console output terminal."
-  badge="New">
-</app-page-header>
+<app-page-header></app-page-header>
 
 <div class="js-sandbox-hub fade-in">
   <!-- Toolbar Card -->
@@ -11,7 +6,7 @@
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
       <!-- Templates Row -->
       <div class="d-flex align-items-center gap-2 flex-wrap">
-        <span class="text-muted fw-bold" style="font-size: 12px; text-transform: uppercase;">Snippets:</span>
+        <span class="text-muted text-xs">Examples</span>
         @for (t of codeTemplates; track t.title) {
           <button
             type="button"

@@ -1,0 +1,86 @@
+<app-page-header></app-page-header>
+
+<div class="tool-stack fade-in">
+  <div class="segmented align-self-start" role="group" aria-label="Calculation">
+    <button type="button" class="seg-btn" [class.active]="mode === 'between'" (click)="mode = 'between'">Between two dates</button>
+    <button type="button" class="seg-btn" [class.active]="mode === 'add'" (click)="mode = 'add'">Add or subtract</button>
+  </div>
+
+  @if (mode === 'between') {
+    <div class="tool-columns">
+      <div class="field">
+        <div class="field-label">
+          <label for="date-start">Start date</label>
+          <button type="button" class="btn-ghost" (click)="startDate = today">Today</button>
+        </div>
+        <input id="date-start" class="input" type="date" [(ngModel)]="startDate">
+      </div>
+      <div class="field">
+        <div class="field-label">
+          <label for="date-end">End date</label>
+          <button type="button" class="btn-ghost" (click)="endDate = today">Today</button>
+        </div>
+        <input id="date-end" class="input" type="date" [(ngModel)]="endDate">
+      </div>
+    </div>
+
+    <label class="check-label">
+      <input type="checkbox" [(ngModel)]="includeEnd">
+      <span>Include the end date</span>
+    </label>
+
+    @if (difference; as diff) {
+      <div class="tool-workspace-card">
+        <div class="fs-4 fw-semibold mb-2">{{ duration }}</div>
+        @if (diff.isNegative) {
+          <p class="text-muted text-xs">The end date is before the start date.</p>
+        }
+        <div class="result-list">
+          @for (row of rows; track row.label) {
+            <div class="result-row">
+              <span class="result-label">{{ row.label }}</span>
+              <span class="result-value">{{ row.value }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <p class="m-0">Choose both dates to see the result.</p>
+    }
+  } @else {
+    <div class="tool-workspace-card d-flex align-items-end flex-wrap gap-3">
+      <div class="field">
+        <label class="field-label" for="date-base">Start from</label>
+        <input id="date-base" class="input" type="date" [(ngModel)]="baseDate">
+      </div>
+
+      <div class="segmented mb-1" role="group" aria-label="Add or subtract">
+        <button type="button" class="seg-btn" [class.active]="!subtract" (click)="subtract = false">Add</button>
+        <button type="button" class="seg-btn" [class.active]="subtract" (click)="subtract = true">Subtract</button>
+      </div>
+
+      <div class="field" style="width: 110px">
+        <label class="field-label" for="date-amount">Amount</label>
+        <input id="date-amount" class="input" type="number" min="0" [(ngModel)]="amount">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="date-unit">Unit</label>
+        <select id="date-unit" class="input" [(ngModel)]="unit">
+          @for (option of units; track option) {
+            <option [value]="option">{{ option | titlecase }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (resultDate) {
+      <div class="tool-workspace-card">
+        <div class="text-muted text-xs">Result</div>
+        <div class="fs-4 fw-semibold">{{ resultDate }}</div>
+      </div>
+    } @else {
+      <p class="m-0">Enter a date and an amount to see the result.</p>
+    }
+  }
+</div>

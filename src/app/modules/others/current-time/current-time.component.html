@@ -1,4 +1,4 @@
-<app-page-header header="Current Time & Epoch Hub" description="Real-time local digital clock, global developer world timezones, and precision Unix epoch timestamp converters."></app-page-header>
+<app-page-header></app-page-header>
 
 <!-- Hero: Local Time Digital Dial -->
 <div class="row g-4 mt-1">
@@ -103,85 +103,6 @@
   </div>
 </div>
 
-<!-- Bidirectional Unix Timestamp Converter -->
-<div class="row g-4 mt-1">
-  <!-- Converter: Epoch -> Human Date -->
-  <div class="col-lg-6 col-12">
-    <div class="hub-card p-4 h-100">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="fs-6 fw-bold mb-0 text-primary">Epoch to Date Converter</h4>
-        <button class="btn-action-pill" (click)="setCurrentEpochToInput()" title="Set current epoch">
-          <i class="fa-solid fa-clock-rotate-left text-accent"></i>
-          <span>Use Current</span>
-        </button>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label text-xs fw-semibold text-muted text-uppercase">Unix Timestamp (s or ms)</label>
-        <div class="input-group">
-          <input type="text"
-                 class="form-control font-monospace"
-                 placeholder="e.g. 1715000000"
-                 [(ngModel)]="inputEpoch"
-                 (ngModelChange)="convertEpoch()">
-          <button class="btn btn-outline-secondary" type="button" (click)="convertEpoch()">Convert</button>
-        </div>
-      </div>
-
-      @if (convertedEpochDate) {
-        <div class="result-breakdown p-3 rounded">
-          <div class="result-row d-flex justify-content-between py-1 border-bottom">
-            <span class="text-muted text-xs">ISO 8601:</span>
-            <span class="font-monospace text-xs text-primary fw-semibold">{{ convertedEpochIso }}</span>
-          </div>
-          <div class="result-row d-flex justify-content-between py-1 border-bottom">
-            <span class="text-muted text-xs">UTC String:</span>
-            <span class="font-monospace text-xs text-primary">{{ convertedEpochUtc }}</span>
-          </div>
-          <div class="result-row d-flex justify-content-between py-1">
-            <span class="text-muted text-xs">Local Time:</span>
-            <span class="font-monospace text-xs text-emerald fw-semibold">{{ convertedEpochLocal }}</span>
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-
-  <!-- Converter: Human Date -> Epoch -->
-  <div class="col-lg-6 col-12">
-    <div class="hub-card p-4 h-100">
-      <h4 class="fs-6 fw-bold mb-3 text-primary">Date to Unix Timestamp</h4>
-
-      <div class="mb-3">
-        <label class="form-label text-xs fw-semibold text-muted text-uppercase">Pick Date & Time</label>
-        <input type="datetime-local"
-               class="form-control font-monospace"
-               [(ngModel)]="inputDateString"
-               (ngModelChange)="convertDateToEpoch()">
-      </div>
-
-      @if (resultEpochSec !== null) {
-        <div class="result-breakdown p-3 rounded">
-          <div class="result-row d-flex justify-content-between align-items-center py-2 border-bottom">
-            <span class="text-muted text-xs">Epoch Seconds:</span>
-            <div class="d-flex align-items-center gap-2">
-              <span class="font-monospace text-xs text-emerald fw-bold">{{ resultEpochSec }}</span>
-              <button class="btn-icon-xs" (click)="copyString(resultEpochSec.toString())" title="Copy">
-                <i class="fa-solid fa-copy"></i>
-              </button>
-            </div>
-          </div>
-          <div class="result-row d-flex justify-content-between align-items-center py-2">
-            <span class="text-muted text-xs">Epoch Milliseconds:</span>
-            <div class="d-flex align-items-center gap-2">
-              <span class="font-monospace text-xs text-accent fw-bold">{{ resultEpochMs }}</span>
-              <button class="btn-icon-xs" (click)="copyString(resultEpochMs?.toString() || '')" title="Copy">
-                <i class="fa-solid fa-copy"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-</div>
+<p class="text-muted text-xs mt-3 mb-0">
+  Need to convert a timestamp? Use the <a routerLink="/timestamp-converter">Timestamp Converter</a>.
+</p>

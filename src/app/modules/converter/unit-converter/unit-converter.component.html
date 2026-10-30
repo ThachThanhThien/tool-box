@@ -1,0 +1,44 @@
+<app-page-header></app-page-header>
+
+<div class="tool-stack fade-in">
+  <div class="segmented align-self-start" role="group" aria-label="Measurement">
+    @for (item of categories; track item.id) {
+      <button type="button" class="seg-btn" [class.active]="item === category" (click)="setCategory(item)">
+        {{ item.label }}
+      </button>
+    }
+  </div>
+
+  <div class="tool-columns">
+    <div class="field">
+      <label class="field-label" for="unit-value">Value</label>
+      <input id="unit-value" class="input font-mono" type="number" step="any" [(ngModel)]="value">
+    </div>
+    <div class="field">
+      <label class="field-label" for="unit-from">Unit</label>
+      <select id="unit-from" class="input" [(ngModel)]="fromUnitId">
+        @for (unit of category.units; track unit.id) {
+          <option [value]="unit.id">{{ unit.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (results.length > 0) {
+    <div class="tool-workspace-card">
+      <div class="result-list">
+        @for (result of results; track result.unit.id) {
+          <div class="result-row">
+            <span class="result-label flex-grow-1">{{ result.unit.label }}</span>
+            <span class="result-value text-end">{{ result.display }}</span>
+            <button type="button" class="btn-icon" (click)="copy(result.raw, result.unit)" [attr.aria-label]="'Copy ' + result.unit.label">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <p class="m-0">Enter a value to convert.</p>
+  }
+</div>

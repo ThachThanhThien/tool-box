@@ -2,7 +2,14 @@
   cursor: pointer;
 }
 
+.color-palette {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 :host {
   width: fit-content;
+  max-width: 100%;
   display: block;
 }

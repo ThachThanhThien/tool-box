@@ -1,0 +1,70 @@
+<app-page-header></app-page-header>
+
+<div class="tool-stack fade-in">
+  <div class="tool-workspace-card">
+    <div class="tool-stack">
+      @for (field of fields; track field.base) {
+        <div class="field">
+          <label class="field-label" [for]="'base-' + field.base">
+            <span>{{ field.label }}</span>
+            <span class="text-muted">Base {{ field.base }}</span>
+          </label>
+          <div class="d-flex align-items-center gap-1">
+            <input
+              [id]="'base-' + field.base"
+              class="input font-mono"
+              [class.is-invalid]="field.invalid"
+              [(ngModel)]="field.value"
+              (ngModelChange)="onFieldChange(field)"
+              spellcheck="false"
+              autocomplete="off">
+            <button type="button" class="btn-icon" (click)="copy(field)" [disabled]="!field.value" [attr.aria-label]="'Copy ' + field.label">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+          @if (field.invalid) {
+            <span class="field-error" role="alert">That is not a valid {{ field.label.toLowerCase() }} number.</span>
+          }
+        </div>
+      }
+
+      <div class="field">
+        <div class="field-label">
+          <label for="base-custom">Custom base</label>
+          <span class="d-inline-flex align-items-center gap-2">
+            <label class="text-muted" for="base-custom-radix">Base</label>
+            <input
+              id="base-custom-radix"
+              class="input py-0"
+              style="width: 72px; min-height: 28px"
+              type="number"
+              min="2"
+              max="36"
+              [(ngModel)]="customField.base"
+              (change)="onCustomBaseChange()">
+          </span>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+          <input
+            id="base-custom"
+            class="input font-mono"
+            [class.is-invalid]="customField.invalid"
+            [(ngModel)]="customField.value"
+            (ngModelChange)="onFieldChange(customField)"
+            spellcheck="false"
+            autocomplete="off">
+          <button type="button" class="btn-icon" (click)="copy(customField)" [disabled]="!customField.value" aria-label="Copy custom base value">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+        @if (customField.invalid) {
+          <span class="field-error" role="alert">That is not a valid base {{ customField.base }} number.</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (bitLength > 0) {
+    <p class="text-muted text-xs m-0">{{ bitLength }} {{ bitLength === 1 ? 'bit' : 'bits' }}. Numbers of any length stay exact.</p>
+  }
+</div>

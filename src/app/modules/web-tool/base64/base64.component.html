@@ -1,9 +1,4 @@
-<app-page-header
-  header="Base64 Encoder / Decoder"
-  category="Web Tools"
-  description="High-throughput client-side Base64 encoder and decoder with UTF-8 precision, URL-safe RFC 4648 variant, file drag-and-drop, and MIME line-wrapping."
-  badge="Essential">
-</app-page-header>
+<app-page-header></app-page-header>
 
 <div class="base64-studio-hub fade-in">
   <!-- Top Command & Settings Bar -->
@@ -179,12 +174,6 @@
             spellcheck="false">
           </textarea>
         </div>
-
-        <!-- Bottom Footer Hint -->
-        <div class="d-flex align-items-center justify-content-between mt-3 pt-2 text-xs text-muted">
-          <span><i class="fa-solid fa-arrow-turn-down-right me-1"></i> Drag & drop files directly onto this panel</span>
-          <span>UTF-8 / Binary Compliant</span>
-        </div>
       </div>
     </div>
 
@@ -276,46 +265,6 @@
             placeholder="Generated result will appear here automatically..."
             spellcheck="false">
           </textarea>
-        </div>
-
-        <!-- Bottom Footer Info -->
-        <div class="d-flex align-items-center justify-content-between mt-3 pt-2 text-xs text-muted">
-          <span><i class="fa-solid fa-shield-halved me-1 text-emerald"></i> 100% processed client-side (no network transmission)</span>
-          <span>RFC 4648 Compliant</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Educational Specs & Reference Card -->
-  <div class="hub-card p-4 mt-4 specs-guide-card">
-    <div class="d-flex align-items-center gap-2 mb-3">
-      <i class="fa-solid fa-circle-info text-accent fs-5"></i>
-      <h4 class="fs-6 fw-bold mb-0 text-primary">Base64 Specifications & Technical Reference</h4>
-    </div>
-    <div class="row g-3 text-xs text-secondary">
-      <div class="col-md-4 col-12">
-        <div class="spec-tile p-3 rounded h-100">
-          <div class="fw-bold text-primary mb-1">Standard (RFC 4648)</div>
-          <p class="mb-0 text-muted">
-            Uses 64 characters: <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, plus <code>+</code> and <code>/</code>, with <code>=</code> padding at the end. Standard for data URLs and MIME attachments.
-          </p>
-        </div>
-      </div>
-      <div class="col-md-4 col-12">
-        <div class="spec-tile p-3 rounded h-100">
-          <div class="fw-bold text-primary mb-1">URL & Filename Safe (RFC 4648 §5)</div>
-          <p class="mb-0 text-muted">
-            Replaces <code>+</code> with <code>-</code> and <code>/</code> with <code>_</code>, and removes trailing <code>=</code> padding so strings can be safely placed in URLs, JWT tokens, and filenames without percent-encoding.
-          </p>
-        </div>
-      </div>
-      <div class="col-md-4 col-12">
-        <div class="spec-tile p-3 rounded h-100">
-          <div class="fw-bold text-primary mb-1">Size Overhead (+33.3%)</div>
-          <p class="mb-0 text-muted">
-            Base64 maps every 3 raw binary bytes (24 bits) into 4 ASCII characters (6 bits each). The encoded output is mathematically guaranteed to be ~33.3% larger than the raw binary input.
-          </p>
         </div>
       </div>
     </div>

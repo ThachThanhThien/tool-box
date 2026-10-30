@@ -1,9 +1,4 @@
-<app-page-header
-  header="CSS Gradient Studio"
-  category="Playground &amp; Code"
-  description="Design linear and radial gradients with interactive color stops, directional angles, and ready-to-use CSS output."
-  badge="Playground & Code">
-</app-page-header>
+<app-page-header></app-page-header>
 
 <div class="gradient-hub-container fade-in">
   <!-- Live Gradient Canvas Hero -->
@@ -16,7 +11,7 @@
   <!-- Presets Bar -->
   <div class="tool-workspace-card mb-4">
     <div class="d-flex align-items-center gap-2 flex-wrap">
-      <span class="text-muted fw-bold" style="font-size: 12px; text-transform: uppercase;">Curated Presets:</span>
+      <span class="text-muted text-xs">Presets</span>
       @for (p of presets; track p.name) {
         <button
           type="button"

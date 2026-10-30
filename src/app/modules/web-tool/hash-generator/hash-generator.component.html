@@ -1,0 +1,66 @@
+<app-page-header></app-page-header>
+
+<div class="tool-stack fade-in">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+    <div class="segmented" role="group" aria-label="What to hash">
+      <button type="button" class="seg-btn" [class.active]="source === 'text'" (click)="setSource('text')">Text</button>
+      <button type="button" class="seg-btn" [class.active]="source === 'file'" (click)="setSource('file')">File</button>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" [(ngModel)]="uppercase">
+      <span>Uppercase</span>
+    </label>
+  </div>
+
+  @if (source === 'text') {
+    <div class="field">
+      <label class="field-label" for="hash-input">Text</label>
+      <textarea
+        id="hash-input"
+        class="textarea font-mono"
+        [(ngModel)]="text"
+        (ngModelChange)="hashText()"
+        placeholder="Type or paste text here"
+        spellcheck="false"></textarea>
+    </div>
+  } @else {
+    <app-file-uploader
+      acceptFile="*/*"
+      title="Choose a file or drop it here"
+      description="The file stays on your device."
+      (onFileUploaded)="onFileSelected($event)">
+    </app-file-uploader>
+  }
+
+  @if (errorMessage) {
+    <div class="notice error" role="alert">
+      <i class="fa-solid fa-circle-exclamation mt-1"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+  }
+
+  @if (!shaAvailable) {
+    <div class="notice warning">
+      <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+      <span>SHA hashes need a secure connection. Open this page over HTTPS to see them.</span>
+    </div>
+  }
+
+  @if (results.length > 0) {
+    <div class="tool-workspace-card" [attr.aria-busy]="isHashing">
+      <div class="result-list">
+        @for (result of results; track result.name) {
+          <div class="result-row">
+            <span class="result-label">{{ result.name }}</span>
+            <span class="result-value">{{ display(result.value) }}</span>
+            <button type="button" class="btn-icon" (click)="copy(result)" [attr.aria-label]="'Copy ' + result.name">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  } @else if (isHashing) {
+    <p class="m-0">Hashing…</p>
+  }
+</div>

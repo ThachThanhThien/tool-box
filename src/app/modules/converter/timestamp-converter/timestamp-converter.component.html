@@ -1,0 +1,62 @@
+<app-page-header></app-page-header>
+
+<div class="tool-stack fade-in">
+  <div class="tool-workspace-card d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div>
+      <div class="text-muted text-xs">Current Unix time</div>
+      <div class="font-mono fs-4 fw-semibold">{{ nowSeconds }}</div>
+    </div>
+    <button type="button" class="btn-secondary" (click)="useNow()">Use current time</button>
+  </div>
+
+  <div class="tool-columns">
+    <div class="field">
+      <label class="field-label" for="time-input">
+        <span>Timestamp or date</span>
+        @if (parsed) {
+          <span class="text-muted">Read as {{ parsed.detected }}</span>
+        }
+      </label>
+      <input
+        id="time-input"
+        class="input font-mono"
+        [class.is-invalid]="hasError"
+        [(ngModel)]="input"
+        (ngModelChange)="onInputChange()"
+        placeholder="1730246400 or 2026-10-30 12:00"
+        spellcheck="false"
+        autocomplete="off">
+      @if (hasError) {
+        <span class="field-error" role="alert">Enter a Unix timestamp, or a date like 2026-10-30 12:00.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="time-picker">Or pick a date and time</label>
+      <input
+        id="time-picker"
+        class="input"
+        type="datetime-local"
+        step="1"
+        [(ngModel)]="pickerValue"
+        (ngModelChange)="onPickerChange()">
+    </div>
+  </div>
+
+  @if (parsed) {
+    <div class="tool-workspace-card">
+      <div class="result-list">
+        @for (row of rows; track row.label) {
+          <div class="result-row">
+            <span class="result-label">{{ row.label }}</span>
+            <span class="result-value">{{ row.value }}</span>
+            <button type="button" class="btn-icon" (click)="copy(row.value, row.label)" [attr.aria-label]="'Copy ' + row.label">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+    <p class="text-muted text-xs m-0">Local time uses your time zone, {{ timeZone }}.</p>
+  }
+</div>

@@ -1,0 +1,87 @@
+<app-page-header></app-page-header>
+
+<div class="tool-stack fade-in">
+  <div class="d-flex align-items-center flex-wrap gap-3">
+    <div class="segmented" role="group" aria-label="Mode">
+      <button type="button" class="seg-btn" [class.active]="mode === 'encode'" (click)="setMode('encode')">Encode</button>
+      <button type="button" class="seg-btn" [class.active]="mode === 'decode'" (click)="setMode('decode')">Decode</button>
+    </div>
+
+    @if (mode === 'encode') {
+      <label class="check-label" title="Off: every reserved character is encoded, which suits a single query value">
+        <input type="checkbox" [(ngModel)]="keepStructure" (ngModelChange)="process()">
+        <span>Keep URL characters like : / ? &amp;</span>
+      </label>
+    } @else {
+      <label class="check-label">
+        <input type="checkbox" [(ngModel)]="plusAsSpace" (ngModelChange)="process()">
+        <span>Treat + as a space</span>
+      </label>
+    }
+  </div>
+
+  <div class="tool-columns">
+    <div class="field">
+      <div class="field-label">
+        <label for="url-input">Input</label>
+        <button type="button" class="btn-ghost" (click)="clear()" [disabled]="!input">Clear</button>
+      </div>
+      <textarea
+        id="url-input"
+        class="textarea font-mono"
+        [class.is-invalid]="errorMessage"
+        [(ngModel)]="input"
+        (ngModelChange)="process()"
+        placeholder="Type or paste text here"
+        spellcheck="false"></textarea>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <label for="url-output">Output</label>
+        <span class="field-actions">
+          <button type="button" class="btn-ghost" (click)="swap()" [disabled]="!output">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> Swap
+          </button>
+          <button type="button" class="btn-ghost" (click)="copy(output, 'output')" [disabled]="!output">
+            <i class="fa-regular fa-copy"></i> Copy
+          </button>
+        </span>
+      </div>
+      <textarea id="url-output" class="textarea font-mono" [ngModel]="output" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="notice error" role="alert">
+      <i class="fa-solid fa-circle-exclamation mt-1"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+  }
+
+  @if (parsedUrl; as url) {
+    <div class="tool-workspace-card">
+      <h2>URL parts</h2>
+      <div class="result-list">
+        @for (part of url.parts; track part.label) {
+          <div class="result-row">
+            <span class="result-label">{{ part.label }}</span>
+            <span class="result-value">{{ part.value }}</span>
+            <button type="button" class="btn-icon" (click)="copy(part.value, part.label)" [attr.aria-label]="'Copy ' + part.label">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        }
+        @for (param of url.params; track $index) {
+          <div class="result-row">
+            <span class="result-label font-mono text-break">{{ param.key }}</span>
+            <span class="result-value">{{ param.value }}</span>
+            <button type="button" class="btn-icon" (click)="copy(param.value, param.key)" [attr.aria-label]="'Copy ' + param.key">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

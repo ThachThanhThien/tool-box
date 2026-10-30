@@ -13,8 +13,8 @@
   .search-input {
     padding-left: 32px;
     padding-right: 28px;
-    background: var(--bg-surface-elevated);
-    border-color: var(--border);
+    background: var(--bg-input);
+    border-color: var(--border-default);
     color: var(--text-primary);
     border-radius: var(--radius-sm);
     font-size: 13px;
@@ -45,8 +45,8 @@
 
 .category-pills {
   .cat-pill {
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border);
+    background: var(--bg-input);
+    border: 1px solid var(--border-default);
     color: var(--text-secondary);
     padding: 3px 10px;
     font-size: 11px;
@@ -80,8 +80,8 @@
 
 .snippet-list-item {
   padding: 10px 12px;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border);
+  background: var(--bg-input);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all var(--transition);

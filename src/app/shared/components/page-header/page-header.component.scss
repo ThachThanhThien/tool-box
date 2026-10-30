@@ -1,43 +1,21 @@
 .page-header {
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
 
   .breadcrumb-nav {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    margin-bottom: 12px;
+    gap: 6px;
+    font-size: 12.5px;
+    margin-bottom: 6px;
     color: var(--text-muted);
 
     .breadcrumb-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       text-decoration: none;
-      transition: color var(--transition);
+      transition: color var(--transition-fast);
 
       &:hover {
-        color: var(--accent);
-      }
-    }
-
-    .breadcrumb-separator {
-      font-size: 9px;
-      color: var(--text-muted);
-      opacity: 0.6;
-    }
-
-    .breadcrumb-item {
-      &.category {
-        color: var(--text-secondary);
-      }
-
-      &.current {
         color: var(--text-primary);
-        font-weight: 600;
       }
     }
   }
@@ -51,75 +29,48 @@
 
   .title-wrap {
     flex: 1;
+    min-width: 0;
 
     .page-title {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin: 0 0 6px 0;
-      letter-spacing: -0.02em;
+      margin: 0 0 2px;
     }
 
     .page-description {
       font-size: 14px;
-      color: var(--text-secondary);
       margin: 0;
-      max-width: 680px;
-      line-height: 1.5;
     }
   }
 
-  .header-actions {
-    display: flex;
+  .favorite-btn {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
+    min-height: 32px;
+    padding: 5px 10px;
+    border-radius: var(--radius-md);
+    background: transparent;
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
-    .favorite-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
+    &:hover {
       background: var(--bg-surface);
-      border: 1px solid var(--border-default);
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-
-      &:hover {
-        background: var(--bg-surface-hover);
-        border-color: var(--border-hover);
-        color: var(--text-primary);
-      }
-
-      &.active {
-        background: rgba(245, 158, 11, 0.12);
-        border-color: rgba(245, 158, 11, 0.4);
-        color: #f59e0b;
-      }
-
-      i {
-        font-size: 13px;
-      }
-    }
-  }
-}
-
-@media (max-width: 768px) {
-  .page-header {
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-
-    .header-main {
-      flex-direction: column;
-      align-items: flex-start;
+      border-color: var(--border-hover);
+      color: var(--text-primary);
     }
 
-    .title-wrap .page-title {
-      font-size: 20px;
+    &.active {
+      background: var(--warning-subtle);
+      border-color: transparent;
+      color: var(--warning);
+    }
+
+    i {
+      font-size: 12px;
     }
   }
 }

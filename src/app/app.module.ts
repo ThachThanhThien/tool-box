@@ -21,6 +21,7 @@ import {MatFormFieldModule} from "@angular/material/form-field";
 import {MatButtonModule} from "@angular/material/button";
 import {MatInputModule} from "@angular/material/input";
 import {SearchResultComponent} from "./shared/components/top-menu/search-result/search-result.component";
+import {RouterLink} from "@angular/router";
 
 @NgModule({
   declarations: [
@@ -46,6 +47,7 @@ import {SearchResultComponent} from "./shared/components/top-menu/search-result/
         MatButtonModule,
         MatInputModule,
         SearchResultComponent,
+        RouterLink,
     ],
   providers: [
     provideAnimationsAsync()

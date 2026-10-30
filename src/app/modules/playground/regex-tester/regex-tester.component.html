@@ -1,0 +1,102 @@
+<app-page-header></app-page-header>
+
+<div class="tool-stack fade-in">
+  <div class="field">
+    <label class="field-label" for="regex-pattern">Pattern</label>
+    <div class="pattern-box" [class.is-invalid]="errorMessage">
+      <span class="delimiter" aria-hidden="true">/</span>
+      <input
+        id="regex-pattern"
+        class="pattern-input font-mono"
+        [(ngModel)]="pattern"
+        (ngModelChange)="run()"
+        placeholder="Enter a regular expression"
+        spellcheck="false"
+        autocomplete="off">
+      <span class="delimiter" aria-hidden="true">/{{ flagString }}</span>
+    </div>
+    @if (errorMessage) {
+      <span class="field-error" role="alert">{{ errorMessage }}</span>
+    }
+  </div>
+
+  <div class="d-flex flex-wrap gap-2" role="group" aria-label="Flags">
+    @for (flag of flagOptions; track flag.value) {
+      <button
+        type="button"
+        class="btn-action-pill"
+        [class.active]="flags.has(flag.value)"
+        [attr.aria-pressed]="flags.has(flag.value)"
+        [title]="flag.hint"
+        (click)="toggleFlag(flag.value)">
+        {{ flag.label }}
+      </button>
+    }
+  </div>
+
+  <div class="tool-columns">
+    <div class="field">
+      <label class="field-label" for="regex-text">Test text</label>
+      <textarea
+        id="regex-text"
+        class="textarea font-mono"
+        rows="9"
+        [(ngModel)]="testText"
+        (ngModelChange)="run()"
+        placeholder="Type or paste text to test"
+        spellcheck="false"></textarea>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Highlighted</span>
+        <span class="text-muted" aria-live="polite">
+          {{ matches.length }}{{ matches.length >= matchLimit ? '+' : '' }} {{ matches.length === 1 ? 'match' : 'matches' }}
+        </span>
+      </div>
+      <div class="highlight-box font-mono">@for (segment of segments; track $index) {@if (segment.isMatch) {<mark>{{ segment.text }}</mark>} @else {<span>{{ segment.text }}</span>}}</div>
+    </div>
+  </div>
+
+  @if (matches.length > 0) {
+    <div class="tool-workspace-card">
+      <h2>Matches</h2>
+      <div class="result-list match-list">
+        @for (match of matches; track $index) {
+          <div class="result-row">
+            <span class="result-label font-mono">Index {{ match.index }}</span>
+            <span class="result-value">
+              <span>{{ match.text || '(empty match)' }}</span>
+              @for (group of match.groups; track $index) {
+                <span class="group-chip">{{ group.name }}: {{ group.value }}</span>
+              }
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="tool-columns">
+    <div class="field">
+      <label class="field-label" for="regex-replacement">Replace with</label>
+      <input
+        id="regex-replacement"
+        class="input font-mono"
+        [(ngModel)]="replacement"
+        (ngModelChange)="run()"
+        placeholder="Use $1 or $<name> for groups"
+        spellcheck="false"
+        autocomplete="off">
+    </div>
+    <div class="field">
+      <div class="field-label">
+        <label for="regex-replaced">Result</label>
+        <button type="button" class="btn-ghost" (click)="copyReplaced()" [disabled]="!replaced">
+          <i class="fa-regular fa-copy"></i> Copy
+        </button>
+      </div>
+      <textarea id="regex-replaced" class="textarea font-mono" rows="4" [ngModel]="replaced" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+</div>

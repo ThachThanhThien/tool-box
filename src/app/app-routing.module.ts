@@ -114,6 +114,46 @@ const routes: Routes = [
     loadComponent: () => import('./modules/converter/img-to-pdf/img-to-pdf.component').then(mod => mod.ImgToPdfComponent)
   },
   {
+    path: 'url-encoder',
+    loadComponent: () => import('./modules/web-tool/url-encoder/url-encoder.component').then(mod => mod.UrlEncoderComponent)
+  },
+  {
+    path: 'hash-generator',
+    loadComponent: () => import('./modules/web-tool/hash-generator/hash-generator.component').then(mod => mod.HashGeneratorComponent)
+  },
+  {
+    path: 'uuid-generator',
+    loadComponent: () => import('./modules/web-tool/uuid-generator/uuid-generator.component').then(mod => mod.UuidGeneratorComponent)
+  },
+  {
+    path: 'line-tools',
+    loadComponent: () => import('./modules/text/line-tools/line-tools.component').then(mod => mod.LineToolsComponent)
+  },
+  {
+    path: 'image-compressor',
+    loadComponent: () => import('./modules/image/image-compressor/image-compressor.component').then(mod => mod.ImageCompressorComponent)
+  },
+  {
+    path: 'unit-converter',
+    loadComponent: () => import('./modules/converter/unit-converter/unit-converter.component').then(mod => mod.UnitConverterComponent)
+  },
+  {
+    path: 'timestamp-converter',
+    loadComponent: () => import('./modules/converter/timestamp-converter/timestamp-converter.component').then(mod => mod.TimestampConverterComponent)
+  },
+  {
+    path: 'number-base',
+    loadComponent: () => import('./modules/converter/number-base/number-base.component').then(mod => mod.NumberBaseComponent)
+  },
+  {
+    path: 'regex-tester',
+    loadComponent: () => import('./modules/playground/regex-tester/regex-tester.component').then(mod => mod.RegexTesterComponent)
+  },
+  {
+    path: 'date-calculator',
+    loadComponent: () => import('./modules/others/date-calculator/date-calculator.component').then(mod => mod.DateCalculatorComponent)
+  },
+  {
     path: '**',
     loadComponent: () => import('./modules/not-found/not-found.component').then(mod => mod.NotFoundComponent)
   }

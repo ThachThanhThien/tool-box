@@ -96,17 +96,26 @@ export class ColorPaletteComponent implements OnChanges, AfterViewInit {
 
   onMouseDown(evt: MouseEvent) {
     this.mousedown = true;
-    this.selectedPosition = {x: evt.offsetX, y: evt.offsetY};
+    this.selectedPosition = this.toCanvasPosition(evt);
     this.draw();
-    this.color.emit(this.getColorAtPosition(evt.offsetX, evt.offsetY));
+    this.emitColor(this.selectedPosition.x, this.selectedPosition.y);
   }
 
   onMouseMove(evt: MouseEvent) {
     if (this.mousedown) {
-      this.selectedPosition = {x: evt.offsetX, y: evt.offsetY};
+      this.selectedPosition = this.toCanvasPosition(evt);
       this.draw();
-      this.emitColor(evt.offsetX, evt.offsetY);
+      this.emitColor(this.selectedPosition.x, this.selectedPosition.y);
     }
+  }
+
+  // The canvas shrinks to fit small screens, so screen pixels and canvas pixels can differ
+  private toCanvasPosition(evt: MouseEvent): { x: number; y: number } {
+    const canvas = this.canvas.nativeElement;
+    return {
+      x: Math.round(evt.offsetX * (canvas.width / canvas.clientWidth)),
+      y: Math.round(evt.offsetY * (canvas.height / canvas.clientHeight))
+    };
   }
 
   emitColor(x: number, y: number) {

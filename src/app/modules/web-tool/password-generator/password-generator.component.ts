@@ -37,7 +37,7 @@ export class PasswordGeneratorComponent implements OnInit {
   hasSpecialChar = true;
   excludeSimilar = false;
 
-  passStrength: StrengthInfo = { name: 'Strong', color: '#10b981', score: 4, entropy: 90 };
+  passStrength: StrengthInfo = { name: 'Strong', color: 'var(--success)', score: 4, entropy: 90 };
   history: string[] = [];
 
   readonly presets = [
@@ -85,7 +85,7 @@ export class PasswordGeneratorComponent implements OnInit {
 
     if (!charset) {
       this.password = '';
-      this.passStrength = { name: 'No Character Types Selected', color: '#f43f5e', score: 0, entropy: 0 };
+      this.passStrength = { name: 'No Character Types Selected', color: 'var(--error)', score: 0, entropy: 0 };
       return;
     }
 
@@ -122,24 +122,24 @@ export class PasswordGeneratorComponent implements OnInit {
 
     let score = 1;
     let name = 'Very Weak';
-    let color = '#f43f5e';
+    let color = 'var(--error)';
 
     if (entropy >= 80) {
       score = 5;
       name = 'Very Strong';
-      color = '#10b981';
+      color = 'var(--success)';
     } else if (entropy >= 60) {
       score = 4;
       name = 'Strong';
-      color = '#06b6d4';
+      color = 'var(--cyan)';
     } else if (entropy >= 40) {
       score = 3;
       name = 'Medium';
-      color = '#f59e0b';
+      color = 'var(--warning)';
     } else if (entropy >= 25) {
       score = 2;
       name = 'Weak';
-      color = '#f97316';
+      color = 'var(--warning)';
     }
 
     this.passStrength = { name, color, score, entropy };

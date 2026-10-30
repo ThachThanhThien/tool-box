@@ -2,16 +2,16 @@
   min-width: 20vw;
 
   h2 {
-    color: white;
+    color: var(--text-primary);
     padding: 10px;
     margin: 0;
   }
   hr {
-    color: white;
+    color: var(--text-primary);
     margin: 0;
   }
   h1 {
-    color: white;
+    color: var(--text-primary);
     font-weight: bold;
   }
 }

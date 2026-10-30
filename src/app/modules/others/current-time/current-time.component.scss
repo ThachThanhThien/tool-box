@@ -1,5 +1,5 @@
 .hero-clock-card {
-  background: var(--bg-surface-elevated);
+  background: var(--bg-input);
   position: relative;
   overflow: hidden;
 
@@ -36,7 +36,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--emerald);
+  color: var(--success);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -54,7 +54,7 @@
 
 .epoch-box {
   background: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
 
   .epoch-value {
@@ -93,11 +93,6 @@
     border-color: var(--border-focus);
     transform: translateY(-2px);
   }
-}
-
-.result-breakdown {
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border);
 }
 
 @media (max-width: 768px) {

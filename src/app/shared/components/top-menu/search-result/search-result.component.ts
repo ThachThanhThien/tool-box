@@ -3,13 +3,11 @@ import {
   Component,
   ElementRef,
   HostListener,
-  OnInit,
   ViewChild
 } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Subject, debounceTime } from 'rxjs';
 import { AppConst } from '../../../app-const';
 import { ToolItem } from '../../../../core/models/menu-item';
 import { ToolHistoryService } from '../../../../core/services/tool-history.service';
@@ -17,31 +15,18 @@ import { ToolHistoryService } from '../../../../core/services/tool-history.servi
 @Component({
   selector: 'app-search-result',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgOptimizedImage],
+  imports: [CommonModule, FormsModule],
   templateUrl: './search-result.component.html',
   styleUrl: './search-result.component.scss'
 })
-export class SearchResultComponent implements OnInit {
+export class SearchResultComponent {
   isShow = false;
   searchedText = '';
-  selectedCategory = 'all';
   selectedIndex = 0;
   searchResults: ToolItem[] = [];
 
-  readonly categories = [
-    { key: 'all', label: 'All Tools' },
-    { key: 'Web Tools', label: 'Web' },
-    { key: 'Text Utilities', label: 'Text' },
-    { key: 'Image & Media', label: 'Image' },
-    { key: 'Converters', label: 'Converters' },
-    { key: 'Playground & Code', label: 'Code' },
-    { key: 'Everyday Tools', label: 'Everyday' }
-  ];
-
   @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
   @ViewChild('resultsList') resultsList?: ElementRef<HTMLDivElement>;
-
-  private searchTextUpdated = new Subject<string>();
 
   constructor(
     private router: Router,
@@ -49,16 +34,8 @@ export class SearchResultComponent implements OnInit {
     public historyService: ToolHistoryService
   ) {}
 
-  ngOnInit(): void {
-    this.searchTextUpdated.pipe(debounceTime(100)).subscribe(query => {
-      this.performSearch(query);
-    });
-  }
-
   show(): void {
     this.searchedText = '';
-    this.selectedCategory = 'all';
-    this.selectedIndex = 0;
     this.isShow = true;
     this.performSearch('');
     this.cdr.detectChanges();
@@ -71,21 +48,8 @@ export class SearchResultComponent implements OnInit {
     this.isShow = false;
   }
 
-  onSearchChange(text: string): void {
-    this.searchTextUpdated.next(text);
-  }
-
-  setCategory(cat: string): void {
-    this.selectedCategory = cat;
-    this.performSearch(this.searchedText);
-  }
-
   performSearch(query: string): void {
-    let items = AppConst.searchTools(query);
-    if (this.selectedCategory !== 'all') {
-      items = items.filter(tool => tool.category === this.selectedCategory);
-    }
-    this.searchResults = items;
+    this.searchResults = AppConst.searchTools(query);
     this.selectedIndex = 0;
   }
 

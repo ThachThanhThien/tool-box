@@ -1,0 +1,66 @@
+<app-page-header></app-page-header>
+
+<div class="tool-stack fade-in">
+  <div class="tool-workspace-card d-flex align-items-center flex-wrap gap-3">
+    <div class="d-flex align-items-center gap-2">
+      <label class="field-label" for="line-sort">Sort</label>
+      <select id="line-sort" class="input w-auto" [(ngModel)]="options.sort" (ngModelChange)="process()">
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+      @if (options.sort === 'shuffle') {
+        <button type="button" class="btn-action-pill" (click)="process()">
+          <i class="fa-solid fa-shuffle"></i> Again
+        </button>
+      }
+    </div>
+
+    <label class="check-label">
+      <input type="checkbox" [(ngModel)]="options.trim" (ngModelChange)="process()">
+      <span>Trim spaces</span>
+    </label>
+    <label class="check-label">
+      <input type="checkbox" [(ngModel)]="options.removeEmpty" (ngModelChange)="process()">
+      <span>Remove empty lines</span>
+    </label>
+    <label class="check-label">
+      <input type="checkbox" [(ngModel)]="options.removeDuplicates" (ngModelChange)="process()">
+      <span>Remove duplicates</span>
+    </label>
+    <label class="check-label">
+      <input type="checkbox" [(ngModel)]="options.ignoreCase" (ngModelChange)="process()">
+      <span>Ignore case</span>
+    </label>
+  </div>
+
+  <div class="tool-columns">
+    <div class="field">
+      <div class="field-label">
+        <label for="line-input">Input</label>
+        <span class="text-muted">{{ inputCount }} {{ inputCount === 1 ? 'line' : 'lines' }}</span>
+      </div>
+      <textarea
+        id="line-input"
+        class="textarea font-mono"
+        rows="14"
+        [(ngModel)]="input"
+        (ngModelChange)="process()"
+        placeholder="Paste one item per line"
+        spellcheck="false"></textarea>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <label for="line-output">Result</label>
+        <span class="field-actions">
+          <span class="text-muted me-2">{{ outputCount }} {{ outputCount === 1 ? 'line' : 'lines' }}</span>
+          <button type="button" class="btn-ghost" (click)="copy()" [disabled]="!output">
+            <i class="fa-regular fa-copy"></i> Copy
+          </button>
+        </span>
+      </div>
+      <textarea id="line-output" class="textarea font-mono" rows="14" [ngModel]="output" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+</div>

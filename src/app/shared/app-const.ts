@@ -5,137 +5,156 @@ export class AppConst {
     {
       name: 'Web Tools',
       categoryKey: 'web-tool',
-      icon: 'fa-solid fa-code',
       isExpanded: true,
       items: [
         {
-          name: 'Color Picker & Converter',
+          name: 'Color Picker',
           routerLink: 'color-picker',
-          icon: 'assets/icons/color-picker.png',
           faIcon: 'fa-solid fa-palette',
-          description: 'Pick colors, convert HEX, RGB, HSL, CMYK, HSV formats, and test WCAG contrast.',
+          description: 'Pick a color, convert between formats, and check contrast.',
           category: 'Web Tools',
-          keywords: ['color', 'hex', 'rgb', 'hsl', 'cmyk', 'hsv', 'contrast', 'palette', 'picker'],
-          badge: 'Popular'
+          keywords: ['color', 'hex', 'rgb', 'hsl', 'cmyk', 'hsv', 'contrast', 'palette', 'picker', 'wcag']
         },
         {
-          name: 'Base64 Encoder / Decoder',
+          name: 'Base64',
           routerLink: 'base64',
-          icon: 'assets/icons/base64.png',
           faIcon: 'fa-solid fa-file-code',
-          description: 'Encode and decode Base64 strings with UTF-8 support and URL-safe mode.',
+          description: 'Encode and decode Base64 text and files.',
           category: 'Web Tools',
-          keywords: ['base64', 'encode', 'decode', 'binary', 'ascii', 'utf8', 'url-safe'],
-          badge: 'Essential'
+          keywords: ['base64', 'encode', 'decode', 'binary', 'ascii', 'utf8', 'url-safe']
         },
         {
-          name: 'JSON Formatter & Validator',
+          name: 'JSON Formatter',
           routerLink: 'json-formatter',
-          icon: 'assets/icons/json.png',
-          faIcon: 'fa-solid fa-brackets-curly',
-          description: 'Format, validate, beautify, and minify JSON data with error indicators.',
+          faIcon: 'fa-solid fa-code',
+          description: 'Format, validate, and minify JSON.',
           category: 'Web Tools',
-          keywords: ['json', 'format', 'prettify', 'beautify', 'minify', 'validate', 'parse'],
-          badge: 'Essential'
+          keywords: ['json', 'format', 'prettify', 'beautify', 'minify', 'validate', 'parse', 'tree']
         },
         {
-          name: 'Keycode Inspector',
-          routerLink: 'keycode-info',
-          icon: 'assets/icons/keycode.png',
-          faIcon: 'fa-solid fa-keyboard',
-          description: 'Press any key to inspect JavaScript key, keyCode, event code, and modifiers.',
+          name: 'URL Encoder',
+          routerLink: 'url-encoder',
+          faIcon: 'fa-solid fa-link',
+          description: 'Encode and decode URLs, and break them into parts.',
           category: 'Web Tools',
-          keywords: ['keycode', 'keyboard', 'event', 'ascii', 'key', 'keypress', 'javascript']
+          keywords: ['url', 'uri', 'encode', 'decode', 'percent', 'query', 'params', 'escape']
         },
         {
-          name: 'JWT Parser & Inspector',
+          name: 'Hash Generator',
+          routerLink: 'hash-generator',
+          faIcon: 'fa-solid fa-hashtag',
+          description: 'Get MD5 and SHA hashes of text or a file.',
+          category: 'Web Tools',
+          keywords: ['hash', 'md5', 'sha', 'sha1', 'sha256', 'sha512', 'checksum', 'digest']
+        },
+        {
+          name: 'UUID Generator',
+          routerLink: 'uuid-generator',
+          faIcon: 'fa-solid fa-fingerprint',
+          description: 'Generate v4 and v7 UUIDs, one or many at a time.',
+          category: 'Web Tools',
+          keywords: ['uuid', 'guid', 'unique', 'id', 'random', 'v4', 'v7', 'identifier']
+        },
+        {
+          name: 'JWT Decoder',
           routerLink: 'jwt-parser',
-          icon: 'assets/icons/jwt.png',
           faIcon: 'fa-solid fa-shield-halved',
-          description: 'Decode and inspect JSON Web Tokens with expiration verification and claims breakdown.',
+          description: 'Read a token\'s header, claims, and expiry.',
           category: 'Web Tools',
-          keywords: ['jwt', 'token', 'decode', 'header', 'payload', 'signature', 'auth', 'bearer', 'expire'],
-          badge: 'Popular'
+          keywords: ['jwt', 'token', 'decode', 'header', 'payload', 'signature', 'auth', 'bearer', 'expire']
         },
         {
           name: 'Password Generator',
           routerLink: 'password-generator',
-          icon: 'assets/icons/password-generator.png',
-          faIcon: 'fa-solid fa-lock',
-          description: 'Generate secure, customizable passwords with real-time strength & entropy feedback.',
+          faIcon: 'fa-solid fa-key',
+          description: 'Create strong random passwords.',
           category: 'Web Tools',
           keywords: ['password', 'generator', 'security', 'random', 'pin', 'strong', 'entropy']
         },
+        {
+          name: 'Keycode Inspector',
+          routerLink: 'keycode-info',
+          faIcon: 'fa-solid fa-keyboard',
+          description: 'Press any key to see its JavaScript key codes.',
+          category: 'Web Tools',
+          keywords: ['keycode', 'keyboard', 'event', 'ascii', 'key', 'keypress', 'javascript']
+        }
       ]
     },
     {
-      name: 'Text Utilities',
+      name: 'Text',
       categoryKey: 'text',
-      icon: 'fa-solid fa-align-left',
       isExpanded: true,
       items: [
         {
-          name: 'Word & Character Counter',
+          name: 'Word Counter',
           routerLink: 'word-counter',
-          icon: 'assets/icons/word-counter.png',
-          faIcon: 'fa-solid fa-arrow-down-1-9',
-          description: 'Count words, characters, sentences, paragraphs, and calculate reading & speaking time.',
-          category: 'Text Utilities',
+          faIcon: 'fa-solid fa-list-ol',
+          description: 'Count words and characters, and estimate reading time.',
+          category: 'Text',
           keywords: ['word', 'counter', 'character', 'reading time', 'statistics', 'length', 'paragraph']
         },
         {
           name: 'Case Converter',
           routerLink: 'case-converted',
-          icon: 'assets/icons/case-converter.png',
           faIcon: 'fa-solid fa-font',
-          description: 'Convert text between camelCase, snake_case, kebab-case, PascalCase, and UPPERCASE.',
-          category: 'Text Utilities',
+          description: 'Switch between camelCase, snake_case, UPPERCASE, and more.',
+          category: 'Text',
           keywords: ['case', 'converter', 'camelcase', 'snakecase', 'kebab', 'pascal', 'uppercase', 'lowercase']
         },
         {
-          name: 'Text / Lorem Generator',
-          routerLink: 'text-generator',
-          icon: 'assets/icons/text-gen.png',
-          faIcon: 'fa-solid fa-paragraph',
-          description: 'Generate placeholder Lorem Ipsum text by words, sentences, or paragraphs.',
-          category: 'Text Utilities',
-          keywords: ['lorem', 'ipsum', 'text', 'generator', 'placeholder', 'dummy', 'copy']
+          name: 'Line Tools',
+          routerLink: 'line-tools',
+          faIcon: 'fa-solid fa-arrow-down-a-z',
+          description: 'Sort lines, remove duplicates, and clean up lists.',
+          category: 'Text',
+          keywords: ['line', 'sort', 'dedupe', 'duplicate', 'unique', 'trim', 'shuffle', 'reverse', 'list', 'clean']
         },
         {
-          name: 'Text Diff Checker',
+          name: 'Text Diff',
           routerLink: 'text-diff',
-          icon: 'assets/icons/case-converter.png',
           faIcon: 'fa-solid fa-code-compare',
-          description: 'Compare two text snippets side-by-side with additions and deletions highlighted.',
-          category: 'Text Utilities',
-          keywords: ['diff', 'compare', 'difference', 'delta', 'merge', 'changes', 'text'],
-          badge: 'New'
+          description: 'Compare two texts and see what changed.',
+          category: 'Text',
+          keywords: ['diff', 'compare', 'difference', 'delta', 'merge', 'changes', 'text']
+        },
+        {
+          name: 'Lorem Ipsum',
+          routerLink: 'text-generator',
+          faIcon: 'fa-solid fa-paragraph',
+          description: 'Generate placeholder text.',
+          category: 'Text',
+          keywords: ['lorem', 'ipsum', 'text', 'generator', 'placeholder', 'dummy', 'copy']
         }
       ]
     },
     {
-      name: 'Image & Media',
+      name: 'Image',
       categoryKey: 'image',
-      icon: 'fa-solid fa-image',
       isExpanded: true,
       items: [
         {
-          name: 'QR Code Generator',
-          routerLink: 'qr-generator',
-          icon: 'assets/icons/qr.webp',
-          faIcon: 'fa-solid fa-qrcode',
-          description: 'Create customized QR codes for URLs, WiFi, contact cards, and text with instant download.',
-          category: 'Image & Media',
-          keywords: ['qr', 'qrcode', 'generator', 'barcode', 'scan', 'wifi', 'url'],
-          badge: 'Popular'
+          name: 'Image Compressor',
+          routerLink: 'image-compressor',
+          faIcon: 'fa-solid fa-compress',
+          description: 'Shrink, resize, and convert images.',
+          category: 'Image',
+          keywords: ['image', 'compress', 'resize', 'optimize', 'shrink', 'jpeg', 'jpg', 'png', 'webp', 'photo']
         },
         {
-          name: 'QR Code Scanner',
+          name: 'QR Generator',
+          routerLink: 'qr-generator',
+          faIcon: 'fa-solid fa-qrcode',
+          description: 'Create QR codes for links, Wi-Fi, and contacts.',
+          category: 'Image',
+          keywords: ['qr', 'qrcode', 'generator', 'barcode', 'scan', 'wifi', 'url']
+        },
+        {
+          name: 'QR Scanner',
           routerLink: 'qr-scanner',
-          icon: 'assets/icons/qr-scanner.png',
           faIcon: 'fa-solid fa-camera',
-          description: 'Scan QR codes directly from camera video feed or by dragging and dropping images.',
-          category: 'Image & Media',
+          description: 'Scan a QR code with your camera or from an image.',
+          category: 'Image',
           keywords: ['qr', 'scanner', 'camera', 'webcam', 'read', 'decode', 'barcode']
         }
       ]
@@ -143,133 +162,157 @@ export class AppConst {
     {
       name: 'Converters',
       categoryKey: 'converter',
-      icon: 'fa-solid fa-arrows-rotate',
       isExpanded: true,
       items: [
         {
-          name: 'Temperature Converter',
+          name: 'Unit Converter',
+          routerLink: 'unit-converter',
+          faIcon: 'fa-solid fa-ruler-combined',
+          description: 'Convert length, weight, area, volume, speed, and more.',
+          category: 'Converters',
+          keywords: ['unit', 'convert', 'length', 'weight', 'mass', 'area', 'volume', 'speed', 'data', 'metric', 'imperial']
+        },
+        {
+          name: 'Temperature',
           routerLink: 'temperature',
-          icon: 'assets/icons/temperature.png',
           faIcon: 'fa-solid fa-temperature-half',
-          description: 'Real-time multi-unit temperature converter for Celsius, Fahrenheit, Kelvin, and more.',
+          description: 'Convert between Celsius, Fahrenheit, Kelvin, and more.',
           category: 'Converters',
           keywords: ['temperature', 'celsius', 'fahrenheit', 'kelvin', 'rankine', 'degrees', 'weather']
         },
         {
-          name: 'Roman Numeral Converter',
+          name: 'Timestamp Converter',
+          routerLink: 'timestamp-converter',
+          faIcon: 'fa-solid fa-hourglass-half',
+          description: 'Turn Unix timestamps into dates and back.',
+          category: 'Converters',
+          keywords: ['timestamp', 'unix', 'epoch', 'date', 'time', 'iso', 'utc', 'seconds', 'milliseconds']
+        },
+        {
+          name: 'Number Base',
+          routerLink: 'number-base',
+          faIcon: 'fa-solid fa-calculator',
+          description: 'Convert between binary, octal, decimal, and hex.',
+          category: 'Converters',
+          keywords: ['number', 'base', 'radix', 'binary', 'octal', 'decimal', 'hex', 'hexadecimal']
+        },
+        {
+          name: 'Roman Numerals',
           routerLink: 'roman-number',
-          icon: 'assets/icons/roman-number.png',
           faIcon: 'fa-solid fa-landmark',
-          description: 'Convert between Roman numerals and integers with breakdown explanation and validation.',
+          description: 'Convert between Roman numerals and numbers.',
           category: 'Converters',
           keywords: ['roman', 'numeral', 'number', 'converter', 'integer', 'math', 'latin']
         },
         {
           name: 'PDF to Images',
           routerLink: 'pdf-to-img',
-          icon: 'assets/icons/pdf-to-img.png',
           faIcon: 'fa-solid fa-file-pdf',
-          description: 'Convert multi-page PDF documents into high-resolution images page by page.',
+          description: 'Turn each page of a PDF into an image.',
           category: 'Converters',
           keywords: ['pdf', 'images', 'convert', 'extract', 'pages', 'jpg', 'png']
         },
         {
           name: 'Images to PDF',
           routerLink: 'img-to-pdf',
-          icon: 'assets/icons/img-to-pdf.png',
-          faIcon: 'fa-solid fa-file-export',
-          description: 'Combine and convert multiple images into a downloadable single PDF document.',
+          faIcon: 'fa-solid fa-file-image',
+          description: 'Combine images into one PDF.',
           category: 'Converters',
           keywords: ['images', 'pdf', 'compile', 'convert', 'create', 'merge']
         }
       ]
     },
     {
-      name: 'Playground & Code',
+      name: 'Code',
       categoryKey: 'playground',
-      icon: 'fa-solid fa-laptop-code',
       isExpanded: true,
       items: [
         {
-          name: 'CSS Gradient Studio',
-          routerLink: 'css-gradient',
-          icon: 'assets/icons/gradient.png',
-          faIcon: 'fa-solid fa-wand-magic-sparkles',
-          description: 'Design linear and radial gradients with color stops and copy ready-to-use CSS.',
-          category: 'Playground & Code',
-          keywords: ['css', 'gradient', 'linear', 'radial', 'background', 'designer', 'styles']
+          name: 'Regex Tester',
+          routerLink: 'regex-tester',
+          faIcon: 'fa-solid fa-asterisk',
+          description: 'Try a regular expression and see its matches live.',
+          category: 'Code',
+          keywords: ['regex', 'regexp', 'regular expression', 'pattern', 'match', 'replace', 'test', 'groups']
         },
         {
           name: 'JavaScript Sandbox',
           routerLink: 'js-playground',
-          icon: 'assets/icons/js.png',
-          faIcon: 'fa-brands fa-js',
-          description: 'Interactive JavaScript scratchpad with real-time evaluation and console output capture.',
-          category: 'Playground & Code',
-          keywords: ['javascript', 'js', 'playground', 'sandbox', 'run', 'eval', 'console', 'script'],
-          badge: 'New'
+          faIcon: 'fa-solid fa-terminal',
+          description: 'Run JavaScript and see the console output.',
+          category: 'Code',
+          keywords: ['javascript', 'js', 'playground', 'sandbox', 'run', 'eval', 'console', 'script']
         },
         {
-          name: 'JavaScript Snippets',
+          name: 'CSS Gradient',
+          routerLink: 'css-gradient',
+          faIcon: 'fa-solid fa-fill-drip',
+          description: 'Design a gradient and copy the CSS.',
+          category: 'Code',
+          keywords: ['css', 'gradient', 'linear', 'radial', 'background', 'designer', 'styles']
+        },
+        {
+          name: 'JS Snippets',
           routerLink: 'js-snippet',
-          icon: 'assets/icons/js.png',
-          faIcon: 'fa-solid fa-code',
-          description: 'Curated collection of useful modern JavaScript utility functions and algorithms.',
-          category: 'Playground & Code',
+          faIcon: 'fa-brands fa-js',
+          description: 'Handy JavaScript functions to copy and use.',
+          category: 'Code',
           keywords: ['snippets', 'javascript', 'functions', 'utils', 'helper', 'code']
         },
         {
-          name: 'CSS Snippets & Components',
+          name: 'CSS Snippets',
           routerLink: 'css-snippet',
-          icon: 'assets/icons/css.png',
           faIcon: 'fa-brands fa-css3-alt',
-          description: 'Ready-to-use CSS buttons, loaders, animations, and UI component snippets.',
-          category: 'Playground & Code',
+          description: 'Ready-made buttons, loaders, and animations.',
+          category: 'Code',
           keywords: ['css', 'snippets', 'buttons', 'loaders', 'animations', 'components']
         }
       ]
     },
     {
-      name: 'Everyday Tools',
+      name: 'Everyday',
       categoryKey: 'others',
-      icon: 'fa-solid fa-toolbox',
       isExpanded: true,
       items: [
         {
-          name: 'Spinning Wheel Picker',
-          routerLink: 'spinning-wheel',
-          icon: 'assets/icons/spinningwheel.png',
-          faIcon: 'fa-solid fa-dharmachakra',
-          description: 'Interactive decision wheel for random selections, raffles, and team decisions.',
-          category: 'Everyday Tools',
-          keywords: ['spinning', 'wheel', 'random', 'picker', 'decision', 'raffle', 'draw']
+          name: 'Date Calculator',
+          routerLink: 'date-calculator',
+          faIcon: 'fa-solid fa-calendar-check',
+          description: 'Count the days between dates, or work out your age.',
+          category: 'Everyday',
+          keywords: ['date', 'calculator', 'age', 'days', 'between', 'difference', 'duration', 'add', 'subtract', 'birthday']
         },
         {
-          name: 'Digital Stopwatch & Chrono',
-          routerLink: 'stopwatch',
-          icon: 'assets/icons/stopwatch.png',
-          faIcon: 'fa-solid fa-stopwatch',
-          description: 'Precision stopwatch with start, pause, reset, and lap split-time tracking.',
-          category: 'Everyday Tools',
-          keywords: ['stopwatch', 'timer', 'chrono', 'time', 'lap', 'clock', 'milliseconds']
-        },
-        {
-          name: 'World & Local Time',
+          name: 'World Clock',
           routerLink: 'current-time',
-          icon: 'assets/icons/calendar.png',
           faIcon: 'fa-solid fa-clock',
-          description: 'Display current local time, UTC, week numbers, and Unix epoch timestamps.',
-          category: 'Everyday Tools',
+          description: 'See the local time, UTC, and week number.',
+          category: 'Everyday',
           keywords: ['time', 'clock', 'utc', 'timezone', 'epoch', 'timestamp', 'date']
         },
         {
-          name: 'Year Calendar View',
+          name: 'Calendar',
           routerLink: 'calendar',
-          icon: 'assets/icons/calendar.png',
           faIcon: 'fa-solid fa-calendar-days',
-          description: 'Full-year interactive calendar overview with month navigation and date selection.',
-          category: 'Everyday Tools',
+          description: 'View a whole year at a glance.',
+          category: 'Everyday',
           keywords: ['calendar', 'month', 'year', 'days', 'schedule', 'date']
+        },
+        {
+          name: 'Stopwatch',
+          routerLink: 'stopwatch',
+          faIcon: 'fa-solid fa-stopwatch',
+          description: 'Time anything and record laps.',
+          category: 'Everyday',
+          keywords: ['stopwatch', 'timer', 'chrono', 'time', 'lap', 'clock', 'milliseconds']
+        },
+        {
+          name: 'Spin the Wheel',
+          routerLink: 'spinning-wheel',
+          faIcon: 'fa-solid fa-dharmachakra',
+          description: 'Let a wheel pick at random from your list.',
+          category: 'Everyday',
+          keywords: ['spinning', 'wheel', 'random', 'picker', 'decision', 'raffle', 'draw']
         }
       ]
     }
@@ -284,13 +327,22 @@ export class AppConst {
   }
 
   static searchTools(query: string): ToolItem[] {
-    if (!query || query.trim() === '') return this.getAllTools();
     const q = query.toLowerCase().trim();
-    return this.getAllTools().filter(tool =>
-      tool.name.toLowerCase().includes(q) ||
-      tool.description.toLowerCase().includes(q) ||
-      tool.category.toLowerCase().includes(q) ||
-      tool.keywords.some(k => k.toLowerCase().includes(q))
-    );
+    if (!q) return this.getAllTools();
+
+    const rank = (tool: ToolItem): number => {
+      const name = tool.name.toLowerCase();
+      if (name.startsWith(q)) return 0;
+      if (name.includes(q)) return 1;
+      if (tool.keywords.some(k => k.toLowerCase().includes(q))) return 2;
+      if (tool.category.toLowerCase().includes(q)) return 3;
+      return tool.description.toLowerCase().includes(q) ? 4 : -1;
+    };
+
+    return this.getAllTools()
+      .map(tool => ({ tool, score: rank(tool) }))
+      .filter(entry => entry.score >= 0)
+      .sort((a, b) => a.score - b.score)
+      .map(entry => entry.tool);
   }
 }

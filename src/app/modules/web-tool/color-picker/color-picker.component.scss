@@ -1,8 +1,3 @@
-.color-picker-hub {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
 .card-section-title {
   font-size: 15px;
   font-weight: 700;
@@ -222,15 +217,23 @@
   gap: 8px;
 
   &.white-bg {
+    --success: #047857;
+    --success-subtle: rgba(4, 120, 87, 0.1);
+    --error: #be123c;
+    --error-subtle: rgba(190, 18, 60, 0.09);
     background: #ffffff;
-    .tile-header .bg-label { color: #475569; }
-    .tile-header .ratio-val { color: #0f172a; }
+    .tile-header .bg-label { color: #52525b; }
+    .tile-header .ratio-val { color: #18181b; }
   }
 
   &.black-bg {
-    background: #090d16;
-    .tile-header .bg-label { color: #94a3b8; }
-    .tile-header .ratio-val { color: #f8fafc; }
+    --success: #34d399;
+    --success-subtle: rgba(52, 211, 153, 0.14);
+    --error: #fb7185;
+    --error-subtle: rgba(251, 113, 133, 0.14);
+    background: #000000;
+    .tile-header .bg-label { color: #b6b6c0; }
+    .tile-header .ratio-val { color: #f4f4f5; }
   }
 
   .tile-header {

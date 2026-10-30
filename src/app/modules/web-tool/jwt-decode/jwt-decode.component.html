@@ -1,14 +1,9 @@
-<app-page-header
-  header="JWT Parser &amp; Inspector"
-  category="Web Tools"
-  description="Decode and inspect RFC 7519 JSON Web Tokens with colorized segmentation, claim descriptions, and expiration verification."
-  badge="Popular">
-</app-page-header>
+<app-page-header></app-page-header>
 
 <div class="jwt-hub-container fade-in">
   <!-- Token Input Workspace -->
   <div class="tool-workspace-card mb-4">
-    <div class="d-flex align-items-center justify-content-between mb-2">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
       <div class="d-flex align-items-center gap-2">
         <h3 class="panel-heading">Encoded Token</h3>
         <span class="segment-legend">
@@ -73,7 +68,7 @@
     <!-- Header Claims -->
     <div class="col-lg-5 col-12">
       <div class="tool-workspace-card h-100">
-        <div class="d-flex align-items-center justify-content-between mb-3">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
             <span class="section-tag header-tag">Header</span>
             <span class="claims-count">{{ headerClaims.length }} claims</span>
@@ -118,7 +113,7 @@
     <!-- Payload Claims -->
     <div class="col-lg-7 col-12">
       <div class="tool-workspace-card h-100">
-        <div class="d-flex align-items-center justify-content-between mb-3">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
             <span class="section-tag payload-tag">Payload (Data Claims)</span>
             <span class="claims-count">{{ payloadClaims.length }} claims</span>

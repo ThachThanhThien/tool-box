@@ -1,9 +1,4 @@
-<app-page-header
-  header="Keycode Inspector"
-  category="Web Tools"
-  description="Press any keyboard key to inspect JavaScript key, keyCode, code, event modifiers, and location in real time."
-  badge="Web Tools">
-</app-page-header>
+<app-page-header></app-page-header>
 
 <div class="keycode-hub-container fade-in">
   <!-- Hero Keycap Display -->
@@ -45,7 +40,7 @@
         <span class="prop-label">event.keyCode</span>
         <i class="fa-regular fa-copy copy-hint"></i>
       </div>
-      <div class="prop-val font-mono text-gradient">{{ currentKey.keyCode }}</div>
+      <div class="prop-val font-mono text-accent">{{ currentKey.keyCode }}</div>
       <span class="prop-desc">Legacy numeric code</span>
     </div>
 

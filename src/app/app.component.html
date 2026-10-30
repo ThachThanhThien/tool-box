@@ -14,15 +14,23 @@
         class="side-menu-toggle"
         type="button"
         (click)="sidenav.toggle()"
-        title="Toggle Navigation Menu"
-        aria-label="Toggle Navigation Menu">
+        [attr.aria-expanded]="sidenav.opened"
+        title="Toggle menu"
+        aria-label="Toggle menu">
         <i class="fa-solid fa-bars"></i>
       </button>
-      <app-top-menu style="flex-grow: 1" (showSearchResult)="searchResult.show()"></app-top-menu>
+      @if (!sidenav.opened) {
+        <a routerLink="/" class="top-brand" title="All tools" aria-label="All tools">
+          <img src="assets/brand/logo-icon.svg" alt="" width="24" height="24">
+        </a>
+      }
+      <app-top-menu class="top-menu-host" (showSearchResult)="searchResult.show()"></app-top-menu>
     </header>
 
     <main class="content-wrapper">
-      <router-outlet></router-outlet>
+      <div class="page-container">
+        <router-outlet></router-outlet>
+      </div>
     </main>
   </mat-sidenav-content>
 </mat-sidenav-container>

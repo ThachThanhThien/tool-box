@@ -78,19 +78,27 @@ export class ColorSliderComponent implements AfterViewInit {
 
   onMouseDown(evt: MouseEvent) {
     this.mousedown = true
-    this.selectedWidth = evt.offsetX;
+    const x = this.toCanvasX(evt);
+    this.selectedWidth = x;
     this.modifySelectedWidth();
     this.draw()
-    this.emitColor(evt.offsetX, evt.offsetY)
+    this.emitColor(x, evt.offsetY)
   }
 
   onMouseMove(evt: MouseEvent) {
     if (this.mousedown) {
-      this.selectedWidth = evt.offsetX;
+      const x = this.toCanvasX(evt);
+      this.selectedWidth = x;
       this.modifySelectedWidth();
       this.draw();
-      this.emitColor(evt.offsetX, evt.offsetY)
+      this.emitColor(x, evt.offsetY)
     }
+  }
+
+  // The canvas shrinks to fit small screens, so screen pixels and canvas pixels can differ
+  private toCanvasX(evt: MouseEvent): number {
+    const canvas = this.canvas.nativeElement;
+    return Math.round(evt.offsetX * (canvas.width / canvas.clientWidth));
   }
 
   emitColor(x: number, y: number) {

@@ -1,7 +1,9 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ToolHistoryService } from '../../../core/services/tool-history.service';
+import { ToolItem } from '../../../core/models/menu-item';
+import { AppConst } from '../../app-const';
 
 @Component({
   selector: 'app-page-header',
@@ -11,34 +13,31 @@ import { ToolHistoryService } from '../../../core/services/tool-history.service'
   styleUrl: './page-header.component.scss'
 })
 export class PageHeaderComponent {
-  @Input() header = '';
-  @Input() description = '';
-  @Input() category = '';
-  @Input() toolLink = '';
-  @Input() badge = '';
-
   private historyService = inject(ToolHistoryService, { optional: true });
   private router = inject(Router, { optional: true });
 
+  private get toolLink(): string {
+    return this.router ? this.router.url.split(/[?#]/)[0].replace(/^\//, '') : '';
+  }
+
+  get tool(): ToolItem | undefined {
+    return AppConst.getToolByLink(this.toolLink);
+  }
+
   isFavorite(): boolean {
-    if (!this.historyService) return false;
-    const link = this.toolLink || (this.router ? this.router.url.replace(/^\//, '') : '');
-    return this.historyService.isFavorite(link);
+    return this.historyService ? this.historyService.isFavorite(this.toolLink) : false;
   }
 
   toggleFavorite(): void {
-    if (!this.historyService) return;
-    const link = this.toolLink || (this.router ? this.router.url.replace(/^\//, '') : '');
-    if (link) {
-      this.historyService.toggleFavorite(link);
+    if (this.historyService && this.toolLink) {
+      this.historyService.toggleFavorite(this.toolLink);
     }
   }
 
-  navigateHome(): void {
+  navigateHome(event: Event): void {
     if (this.router) {
+      event.preventDefault();
       this.router.navigate(['/']);
-    } else {
-      window.location.href = '/';
     }
   }
 }

@@ -3,7 +3,7 @@ import {DatePipe, NgIf} from "@angular/common";
 import {PageHeaderComponent} from "../../../shared/components/page-header/page-header.component";
 import * as moment from "moment";
 import {AppBaseComponent} from "../../../shared/components/app-base/app-base.component";
-import {FormsModule} from "@angular/forms";
+import {RouterLink} from "@angular/router";
 
 export interface WorldClockItem {
   city: string;
@@ -20,7 +20,7 @@ export interface WorldClockItem {
   imports: [
     DatePipe,
     PageHeaderComponent,
-    FormsModule,
+    RouterLink,
     NgIf
   ],
   templateUrl: './current-time.component.html',
@@ -36,18 +36,6 @@ export class CurrentTimeComponent extends AppBaseComponent implements OnInit, On
   epochSeconds = 0;
   epochMillis = 0;
 
-  // Timestamp Converter Input
-  inputEpoch: string = '';
-  convertedEpochDate: Date | null = null;
-  convertedEpochIso = '';
-  convertedEpochUtc = '';
-  convertedEpochLocal = '';
-
-  // Date to Timestamp Converter Input
-  inputDateString: string = '';
-  resultEpochSec: number | null = null;
-  resultEpochMs: number | null = null;
-
   worldClocks: WorldClockItem[] = [];
 
   private timerInterval: any;
@@ -58,14 +46,6 @@ export class CurrentTimeComponent extends AppBaseComponent implements OnInit, On
 
   ngOnInit() {
     this.localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
-    const now = new Date();
-    this.inputEpoch = Math.floor(now.getTime() / 1000).toString();
-    this.convertEpoch();
-
-    // Format for datetime-local input: YYYY-MM-DDTHH:mm
-    const pad = (n: number) => n < 10 ? '0' + n : n;
-    this.inputDateString = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
-    this.convertDateToEpoch();
 
     this.tick();
     this.timerInterval = setInterval(() => {
@@ -135,49 +115,6 @@ export class CurrentTimeComponent extends AppBaseComponent implements OnInit, On
         offsetStr: offsetPart
       };
     });
-  }
-
-  convertEpoch() {
-    const val = this.inputEpoch.trim();
-    if (!val || isNaN(Number(val))) {
-      this.convertedEpochDate = null;
-      return;
-    }
-    let num = Number(val);
-    // If 10 digits -> seconds, if 13 digits -> milliseconds
-    if (val.length <= 11) {
-      num = num * 1000;
-    }
-    const d = new Date(num);
-    if (isNaN(d.getTime())) {
-      this.convertedEpochDate = null;
-      return;
-    }
-    this.convertedEpochDate = d;
-    this.convertedEpochIso = d.toISOString();
-    this.convertedEpochUtc = d.toUTCString();
-    this.convertedEpochLocal = d.toLocaleString();
-  }
-
-  setCurrentEpochToInput() {
-    this.inputEpoch = this.epochSeconds.toString();
-    this.convertEpoch();
-  }
-
-  convertDateToEpoch() {
-    if (!this.inputDateString) {
-      this.resultEpochSec = null;
-      this.resultEpochMs = null;
-      return;
-    }
-    const d = new Date(this.inputDateString);
-    if (isNaN(d.getTime())) {
-      this.resultEpochSec = null;
-      this.resultEpochMs = null;
-      return;
-    }
-    this.resultEpochMs = d.getTime();
-    this.resultEpochSec = Math.floor(d.getTime() / 1000);
   }
 
   openCalendar() {

@@ -1,16 +1,11 @@
-<app-page-header
-  header="Temperature Converter"
-  category="Converters"
-  description="Real-time multi-unit temperature conversions across Celsius, Fahrenheit, Kelvin, Rankine, and historical scales."
-  badge="Converters">
-</app-page-header>
+<app-page-header></app-page-header>
 
 <div class="temp-hub-container fade-in">
   <!-- Presets Bar -->
   <div class="tool-workspace-card mb-4">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
       <div class="d-flex align-items-center gap-2 flex-wrap">
-        <span class="text-muted fw-bold" style="font-size: 12px; text-transform: uppercase;">Reference Benchmarks:</span>
+        <span class="text-muted text-xs">Presets</span>
         @for (p of presets; track p.label) {
           <button
             type="button"
