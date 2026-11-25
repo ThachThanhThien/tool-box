@@ -10,10 +10,18 @@
   <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link rel="stylesheet" href="styles.fb067ffd4a12a69e.css"></head>
-<body class="mat-typography theme-dark">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script>
+    // Applied before first paint so the page never flashes the wrong theme
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('toolhub_theme_mode'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.classList.add('theme-' + theme);
+    })();
+  </script>
+<link rel="stylesheet" href="styles.d1680fa26c7f453d.css"></head>
+<body>
   <app-root></app-root>
-<script src="runtime.cfb02a4d683dc71f.js" type="module"></script><script src="polyfills.60ae50444cf58adc.js" type="module"></script><script src="scripts.6918246c4a031e3b.js" defer></script><script src="main.e7ec57bbdd5b0a77.js" type="module"></script></body>
+<script src="runtime.f8be72515e4a81a2.js" type="module"></script><script src="polyfills.60ae50444cf58adc.js" type="module"></script><script src="scripts.6918246c4a031e3b.js" defer></script><script src="main.d79b7a80ef97b25e.js" type="module"></script></body>
 </html>

@@ -7,8 +7,8 @@ code.hljs {
   padding: 3px 5px
 }
 .hljs {
-  color: #24292e;
-  background: #ffffff
+  color: var(--text-primary);
+  background: var(--code-bg)
 }
 .hljs-doctag,
 .hljs-keyword,
@@ -18,14 +18,14 @@ code.hljs {
 .hljs-type,
 .hljs-variable.language_ {
   /* prettylights-syntax-keyword */
-  color: #ff1e33
+  color: var(--code-keyword)
 }
 .hljs-title,
 .hljs-title.class_,
 .hljs-title.class_.inherited__,
 .hljs-title.function_ {
   /* prettylights-syntax-entity */
-  color: #72c142
+  color: var(--code-title)
 }
 .hljs-attr,
 .hljs-attribute,
@@ -38,64 +38,64 @@ code.hljs {
 .hljs-selector-class,
 .hljs-selector-id {
   /* prettylights-syntax-constant */
-  color: #1eb4ff
+  color: var(--code-constant)
 }
 .hljs-regexp,
 .hljs-string,
 .hljs-meta .hljs-string {
   /* prettylights-syntax-string */
-  color: #dbb58e
+  color: var(--code-text)
 }
 .hljs-built_in,
 .hljs-symbol {
   /* prettylights-syntax-variable */
-  color: #e36209
+  color: var(--code-builtin)
 }
 .hljs-comment,
 .hljs-code,
 .hljs-formula {
   /* prettylights-syntax-comment */
-  color: #6a737d
+  color: var(--code-comment)
 }
 .hljs-name,
 .hljs-quote,
 .hljs-selector-tag,
 .hljs-selector-pseudo {
   /* prettylights-syntax-entity-tag */
-  color: #22863a
+  color: var(--code-tag)
 }
 .hljs-subst {
   /* prettylights-syntax-storage-modifier-import */
-  color: #24292e
+  color: var(--text-primary)
 }
 .hljs-section {
   /* prettylights-syntax-markup-heading */
-  color: #005cc5;
+  color: var(--code-constant);
   font-weight: bold
 }
 .hljs-bullet {
   /* prettylights-syntax-markup-list */
-  color: #735c0f
+  color: var(--code-builtin)
 }
 .hljs-emphasis {
   /* prettylights-syntax-markup-italic */
-  color: #24292e;
+  color: var(--text-primary);
   font-style: italic
 }
 .hljs-strong {
   /* prettylights-syntax-markup-bold */
-  color: #24292e;
+  color: var(--text-primary);
   font-weight: bold
 }
 .hljs-addition {
   /* prettylights-syntax-markup-inserted */
-  color: #22863a;
-  background-color: #f0fff4
+  color: var(--success);
+  background-color: var(--success-subtle)
 }
 .hljs-deletion {
   /* prettylights-syntax-markup-deleted */
-  color: #b31d28;
-  background-color: #ffeef0
+  color: var(--error);
+  background-color: var(--error-subtle)
 }
 .hljs-char.escape_,
 .hljs-link,
