@@ -53,7 +53,7 @@
     font-weight: 500;
     border-radius: 999px;
     cursor: pointer;
-    transition: all var(--transition);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
     &:hover {
       border-color: var(--accent);
@@ -84,7 +84,7 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
   .item-title {
     font-size: 13px;
@@ -134,6 +134,6 @@
 
 .snippet-title {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
 }

@@ -1,65 +1,63 @@
 .hero-clock-card {
-  background: var(--bg-input);
-  position: relative;
-  overflow: hidden;
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 30%, var(--accent-subtle) 0%, transparent 60%);
-    opacity: 0.35;
-    pointer-events: none;
-  }
+.panel-heading {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
 .digital-hero-time {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 64px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   line-height: 1.1;
-  letter-spacing: -2px;
+  letter-spacing: -0.03em;
 
   .colon {
-    opacity: 0.45;
+    color: var(--text-muted);
     margin: 0 4px;
   }
 }
 
 .date-hero-subtitle {
-  font-size: 16px;
+  font-size: 15px;
 }
 
-.live-pulse-badge {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.live-status {
+  font-size: 12px;
+  font-weight: 500;
   color: var(--success);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 
-  .pulse-dot {
-    font-size: 8px;
-    animation: livePulse 1.2s infinite ease-in-out;
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
   }
-}
-
-@keyframes livePulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.3; transform: scale(0.8); }
 }
 
 .epoch-box {
   background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+
+  .epoch-label {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
 
   .epoch-value {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 500;
   }
 }
 
@@ -68,9 +66,9 @@
   border: none;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 2px 4px;
-  font-size: 12px;
-  transition: color var(--transition);
+  padding: 4px;
+  font-size: 13px;
+  transition: color var(--transition-fast);
 
   &:hover {
     color: var(--accent);
@@ -78,20 +76,21 @@
 }
 
 .world-clock-item {
-  transition: all var(--transition);
+  transition: border-color var(--transition-fast);
 
   .wc-city {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
     color: var(--text-primary);
   }
 
   .wc-time {
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 500;
   }
 
   &:hover {
-    border-color: var(--border-focus);
-    transform: translateY(-2px);
+    border-color: var(--border-hover);
   }
 }
 
@@ -101,6 +100,6 @@
   }
 
   .date-hero-subtitle {
-    font-size: 13px;
+    font-size: 14px;
   }
 }

@@ -1,11 +1,19 @@
-<ng-template #toolCard let-tool>
+<ng-template #toolCard let-tool let-showCategory="showCategory">
   <div class="tool-card" [class.pinned]="isFavorite(tool.routerLink)">
     <a [routerLink]="tool.routerLink" class="tool-card-link">
       <span class="tool-card-icon">
         <i [class]="tool.faIcon"></i>
       </span>
       <span class="tool-card-text">
-        <span class="tool-card-title">{{ tool.name }}</span>
+        <span class="tool-card-title-row">
+          <span class="tool-card-title">{{ tool.name }}</span>
+          @if (showCategory) {
+            <span class="tool-card-cat">
+              <span class="cat-dot" [attr.data-cat]="getCategoryKey(tool.category)"></span>
+              <span>{{ tool.category }}</span>
+            </span>
+          }
+        </span>
         <span class="tool-card-desc">{{ tool.description }}</span>
       </span>
     </a>
@@ -13,8 +21,9 @@
       type="button"
       class="star-toggle-btn"
       (click)="toggleFavorite(tool.routerLink)"
-      [title]="isFavorite(tool.routerLink) ? 'Remove from pinned' : 'Pin'"
-      [attr.aria-label]="(isFavorite(tool.routerLink) ? 'Unpin ' : 'Pin ') + tool.name">
+      [title]="isFavorite(tool.routerLink) ? 'Unpin tool' : 'Pin tool'"
+      [attr.aria-label]="(isFavorite(tool.routerLink) ? 'Unpin ' : 'Pin ') + tool.name"
+      [attr.aria-pressed]="isFavorite(tool.routerLink)">
       <i [class]="isFavorite(tool.routerLink) ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
     </button>
   </div>
@@ -22,43 +31,176 @@
 
 <div class="home-hub-container fade-in">
   <header class="hub-header">
-    <h1>All tools</h1>
-    <p>{{ allTools.length }} free tools that run in your browser. Nothing you enter leaves your device.</p>
+    <div class="hub-heading-block">
+      <h1>All tools</h1>
+      <p>{{ allTools.length }} everyday and developer utilities running privately in your browser</p>
+    </div>
+
+    <div class="hub-finder-bar">
+      <div class="inline-search-wrap">
+        <i class="fa-solid fa-magnifying-glass inline-search-icon"></i>
+        <input
+          type="text"
+          class="inline-search-input"
+          placeholder="Filter by tool name or task (e.g. hex, pdf, json)"
+          aria-label="Filter tools"
+          [(ngModel)]="searchQuery"
+          spellcheck="false"
+          autocomplete="off">
+        @if (isFiltering) {
+          <button type="button" class="clear-search-btn" (click)="clearSearch()" aria-label="Clear filter">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        }
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="Tool categories">
+        <button
+          type="button"
+          role="tab"
+          class="category-tab"
+          [class.active]="activeCategory === 'all'"
+          [attr.aria-selected]="activeCategory === 'all'"
+          (click)="selectCategory('all')">
+          <span>All</span>
+          <span class="tab-count font-mono">{{ allTools.length }}</span>
+        </button>
+
+        @if (favoriteTools.length > 0) {
+          <button
+            type="button"
+            role="tab"
+            class="category-tab"
+            [class.active]="activeCategory === 'pinned'"
+            [attr.aria-selected]="activeCategory === 'pinned'"
+            (click)="selectCategory('pinned')">
+            <i class="fa-solid fa-star tab-star"></i>
+            <span>Pinned</span>
+            <span class="tab-count font-mono">{{ favoriteTools.length }}</span>
+          </button>
+        }
+
+        @for (group of menuGroups; track group.categoryKey) {
+          <button
+            type="button"
+            role="tab"
+            class="category-tab"
+            [class.active]="activeCategory === group.categoryKey"
+            [attr.aria-selected]="activeCategory === group.categoryKey"
+            (click)="selectCategory(group.categoryKey)">
+            <span class="cat-dot" [attr.data-cat]="group.categoryKey"></span>
+            <span>{{ group.name }}</span>
+            <span class="tab-count font-mono">{{ group.items.length }}</span>
+          </button>
+        }
+      </div>
+    </div>
   </header>
 
-  @if (recentTools.length > 0) {
-    <section class="hub-section" aria-label="Recently used">
-      <h2 class="section-title">Recent</h2>
-      <div class="recent-tools-row">
-        @for (tool of recentTools; track tool.routerLink) {
-          <a [routerLink]="tool.routerLink" class="recent-chip">
-            <i [class]="tool.faIcon"></i>
-            <span>{{ tool.name }}</span>
-          </a>
-        }
+  @if (isFiltering) {
+    <section class="hub-section" aria-label="Filtered tools">
+      <div class="section-header">
+        <h2 class="section-title">Matching tools</h2>
+        <span class="section-count font-mono">{{ filteredSearchResults.length }}</span>
       </div>
-    </section>
-  }
 
-  @if (favoriteTools.length > 0) {
-    <section class="hub-section">
-      <h2 class="section-title">Pinned</h2>
-      <div class="tools-grid">
-        @for (tool of favoriteTools; track tool.routerLink) {
-          <ng-container *ngTemplateOutlet="toolCard; context: { $implicit: tool }"></ng-container>
-        }
-      </div>
+      @if (filteredSearchResults.length > 0) {
+        <div class="tools-grid">
+          @for (tool of filteredSearchResults; track tool.routerLink) {
+            <ng-container *ngTemplateOutlet="toolCard; context: { $implicit: tool, showCategory: true }"></ng-container>
+          }
+        </div>
+      } @else {
+        <div class="empty-filter-state">
+          @if (activeCategory !== 'all') {
+            <p>No tools in {{ activeCategoryLabel }} match "{{ searchQuery }}"</p>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-primary btn-sm" (click)="selectCategory('all')">
+                Search all {{ allTools.length }} tools
+              </button>
+              <button type="button" class="btn-secondary btn-sm" (click)="clearSearch()">
+                Clear filter
+              </button>
+            </div>
+          } @else {
+            <p>No tools match "{{ searchQuery }}"</p>
+            <button type="button" class="btn-secondary btn-sm" (click)="clearSearch()">
+              Reset filter
+            </button>
+          }
+        </div>
+      }
     </section>
-  }
+  } @else if (activeCategory === 'pinned') {
+    <section class="hub-section" aria-label="Pinned tools">
+      <div class="section-header">
+        <h2 class="section-title">Pinned tools</h2>
+        <span class="section-count font-mono">{{ favoriteTools.length }}</span>
+      </div>
 
-  @for (group of menuGroups; track group.name) {
-    <section class="hub-section">
-      <h2 class="section-title">{{ group.name }}</h2>
-      <div class="tools-grid">
-        @for (tool of group.items; track tool.routerLink) {
-          <ng-container *ngTemplateOutlet="toolCard; context: { $implicit: tool }"></ng-container>
-        }
-      </div>
+      @if (favoriteTools.length > 0) {
+        <div class="tools-grid">
+          @for (tool of favoriteTools; track tool.routerLink) {
+            <ng-container *ngTemplateOutlet="toolCard; context: { $implicit: tool, showCategory: true }"></ng-container>
+          }
+        </div>
+      } @else {
+        <div class="empty-filter-state">
+          <p>Star any tool to pin it here for one-click access</p>
+          <button type="button" class="btn-secondary btn-sm" (click)="selectCategory('all')">
+            Browse all tools
+          </button>
+        </div>
+      }
     </section>
+  } @else {
+    @if (activeCategory === 'all' && (recentTools.length > 0 || favoriteTools.length > 0)) {
+      <section class="workbench-tray" aria-label="Quick access">
+        @if (recentTools.length > 0) {
+          <div class="tray-group">
+            <span class="tray-label">Jump back in</span>
+            <div class="quick-chips-row">
+              @for (tool of recentTools; track tool.routerLink) {
+                <a [routerLink]="tool.routerLink" class="quick-chip">
+                  <i [class]="tool.faIcon + ' chip-icon'"></i>
+                  <span>{{ tool.name }}</span>
+                  <span class="cat-dot" [attr.data-cat]="getCategoryKey(tool.category)"></span>
+                </a>
+              }
+            </div>
+          </div>
+        }
+
+        @if (favoriteTools.length > 0) {
+          <div class="tray-group">
+            <span class="tray-label">Pinned</span>
+            <div class="quick-chips-row">
+              @for (tool of favoriteTools; track tool.routerLink) {
+                <a [routerLink]="tool.routerLink" class="quick-chip pinned-chip">
+                  <i [class]="tool.faIcon + ' chip-icon'"></i>
+                  <span>{{ tool.name }}</span>
+                  <span class="cat-dot" [attr.data-cat]="getCategoryKey(tool.category)"></span>
+                </a>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    @for (group of visibleGroups; track group.name) {
+      <section class="hub-section">
+        <div class="section-header">
+          <span class="cat-dot" [attr.data-cat]="group.categoryKey"></span>
+          <h2 class="section-title">{{ group.name }}</h2>
+          <span class="section-count font-mono">{{ group.items.length }}</span>
+        </div>
+        <div class="tools-grid">
+          @for (tool of group.items; track tool.routerLink) {
+            <ng-container *ngTemplateOutlet="toolCard; context: { $implicit: tool, showCategory: false }"></ng-container>
+          }
+        </div>
+      </section>
+    }
   }
 </div>

@@ -11,13 +11,13 @@
 
     .unit-name {
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--text-primary);
     }
 
     .unit-symbol {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--accent);
       background: var(--accent-subtle);
       padding: 2px 7px;
@@ -33,14 +33,13 @@
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       font-size: 17px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--text-primary);
       outline: none;
       transition: border-color var(--transition);
 
       &:focus {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px var(--accent-subtle);
       }
     }
   }

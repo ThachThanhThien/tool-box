@@ -1,25 +1,23 @@
 <app-page-header></app-page-header>
 
-<!-- Hero: Local Time Digital Dial -->
-<div class="row g-4 mt-1">
+<div class="row g-4">
   <div class="col-lg-8 col-12">
-    <div class="hub-card p-4 text-center hero-clock-card">
-      <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="hub-card p-4 text-center hero-clock-card h-100">
+      <div class="d-flex justify-content-between align-items-center mb-4">
         <div class="d-flex align-items-center gap-2">
-          <span class="badge bg-subtle text-accent">
-            <i class="fa-solid fa-location-dot me-1"></i>
+          <span class="tag-badge">
+            <i class="fa-solid fa-location-dot"></i>
             {{ localTimeZone }}
           </span>
-          <span class="badge bg-subtle text-muted">{{ localUtcOffset }}</span>
+          <span class="tag-badge font-mono">{{ localUtcOffset }}</span>
         </div>
-        <button class="btn-action-pill" (click)="openCalendar()" title="View full annual calendar">
-          <i class="fa-solid fa-calendar-days text-accent"></i>
+        <button type="button" class="btn-action-pill" (click)="openCalendar()" title="Open full calendar">
+          <i class="fa-solid fa-calendar-days"></i>
           <span>Calendar</span>
         </button>
       </div>
 
-      <!-- Giant Digital Clock Display -->
-      <div class="digital-hero-time mb-2">
+      <div class="digital-hero-time tabular-nums mb-2">
         <span class="time-digit">{{ currentTime | date:'HH' }}</span>
         <span class="colon">:</span>
         <span class="time-digit">{{ currentTime | date:'mm' }}</span>
@@ -27,82 +25,76 @@
         <span class="time-digit text-accent">{{ currentTime | date:'ss' }}</span>
       </div>
 
-      <!-- Human Readable Date & Week -->
-      <div class="date-hero-subtitle text-muted">
-        <span class="fw-semibold text-primary">{{ currentTime | date:'EEEE, MMMM d, y' }}</span>
-        <span class="mx-2">•</span>
-        <span>Week {{ weekNumber }}</span>
+      <div class="date-hero-subtitle">
+        <span class="text-primary">{{ currentTime | date:'EEEE, MMMM d, y' }}</span>
+        <span class="mx-2 text-muted">·</span>
+        <span class="text-muted">Week {{ weekNumber }}</span>
       </div>
     </div>
   </div>
 
-  <!-- Live Unix Epoch Card -->
   <div class="col-lg-4 col-12">
     <div class="hub-card p-4 h-100 d-flex flex-column justify-content-between">
       <div>
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h4 class="fs-6 fw-bold mb-0 text-primary">Live Unix Timestamp</h4>
-          <span class="live-pulse-badge">
-            <i class="fa-solid fa-circle pulse-dot"></i> Live
+          <h4 class="panel-heading mb-0">Unix timestamp</h4>
+          <span class="live-status">
+            <span class="live-dot"></span>
+            Live
           </span>
         </div>
 
-        <!-- Epoch Seconds Box -->
         <div class="epoch-box p-3 mb-3">
           <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="text-xs text-muted text-uppercase fw-semibold">Seconds (s)</span>
-            <button class="btn-icon-xs" (click)="copyString(epochSeconds.toString())" title="Copy seconds">
-              <i class="fa-solid fa-copy"></i>
+            <span class="epoch-label">Seconds (s)</span>
+            <button type="button" class="btn-icon-xs" (click)="copyString(epochSeconds.toString())" title="Copy seconds">
+              <i class="fa-regular fa-copy"></i>
             </button>
           </div>
-          <div class="epoch-value font-monospace text-emerald">{{ epochSeconds }}</div>
+          <div class="epoch-value font-mono text-primary">{{ epochSeconds }}</div>
         </div>
 
-        <!-- Epoch Milliseconds Box -->
         <div class="epoch-box p-3">
           <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="text-xs text-muted text-uppercase fw-semibold">Milliseconds (ms)</span>
-            <button class="btn-icon-xs" (click)="copyString(epochMillis.toString())" title="Copy milliseconds">
-              <i class="fa-solid fa-copy"></i>
+            <span class="epoch-label">Milliseconds (ms)</span>
+            <button type="button" class="btn-icon-xs" (click)="copyString(epochMillis.toString())" title="Copy milliseconds">
+              <i class="fa-regular fa-copy"></i>
             </button>
           </div>
-          <div class="epoch-value font-monospace text-accent">{{ epochMillis }}</div>
+          <div class="epoch-value font-mono text-accent">{{ epochMillis }}</div>
         </div>
       </div>
 
       <div class="text-xs text-muted mt-3">
-        Seconds elapsed since Jan 01 1970 00:00:00 UTC. Standard epoch representation for databases, JWT tokens, and APIs.
+        Elapsed since Jan 1, 1970 UTC · <a routerLink="/timestamp-converter">Convert a timestamp</a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- World Clocks Grid -->
 <div class="mt-4">
   <div class="d-flex align-items-center justify-content-between mb-3">
-    <h3 class="fs-6 fw-bold mb-0 text-primary">Global Developer Hubs</h3>
-    <span class="text-xs text-muted">Auto-synchronized with Intl API</span>
+    <h3 class="panel-heading mb-0">World cities</h3>
+    <span class="text-xs text-muted">Synced to your clock</span>
   </div>
 
   <div class="row g-3">
     @for (wc of worldClocks; track wc.city) {
       <div class="col-xl col-md-4 col-sm-6 col-12">
-        <div class="hub-card p-3 world-clock-item h-100">
-          <div class="d-flex justify-content-between align-items-start mb-2">
+        <div class="hub-card p-3 world-clock-item h-100 d-flex flex-column justify-content-between">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
             <div>
-              <div class="wc-city fw-bold">{{ wc.city }}</div>
+              <div class="wc-city">{{ wc.city }}</div>
               <div class="wc-country text-xs text-muted">{{ wc.country }}</div>
             </div>
-            <span class="badge bg-subtle text-muted text-xs font-monospace">{{ wc.offsetStr }}</span>
+            <span class="text-xs text-muted font-mono flex-shrink-0">{{ wc.offsetStr }}</span>
           </div>
-          <div class="wc-time font-monospace text-primary fw-bold">{{ wc.timeStr }}</div>
-          <div class="wc-date text-xs text-muted mt-1">{{ wc.dateStr }}</div>
+          <div>
+            <div class="wc-time font-mono text-primary">{{ wc.timeStr }}</div>
+            <div class="wc-date text-xs text-muted mt-1">{{ wc.dateStr }}</div>
+          </div>
         </div>
       </div>
     }
   </div>
 </div>
-
-<p class="text-muted text-xs mt-3 mb-0">
-  Need to convert a timestamp? Use the <a routerLink="/timestamp-converter">Timestamp Converter</a>.
-</p>

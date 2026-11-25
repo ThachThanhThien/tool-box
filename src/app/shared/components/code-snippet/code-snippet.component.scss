@@ -1,7 +1,7 @@
 .code-block-wrapper {
-  background: var(--bg-input);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   margin: 16px 0;
   box-shadow: var(--shadow-sm);
@@ -10,24 +10,23 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 16px;
+    padding: 8px 16px;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-subtle);
 
     .code-lang-pill {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 500;
       font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      background: var(--accent-subtle);
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
       padding: 2px 8px;
       border-radius: var(--radius-xs);
     }
 
     .code-title {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-secondary);
       font-weight: 500;
     }
@@ -38,13 +37,13 @@
       gap: 6px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xs);
+      border-radius: var(--radius-sm);
       color: var(--text-secondary);
       font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
+      font-weight: 500;
+      padding: 4px 10px;
       cursor: pointer;
-      transition: all var(--transition);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
       &:hover {
         background: var(--bg-surface-hover);
@@ -53,7 +52,7 @@
       }
 
       &.copied {
-        border-color: rgba(16, 185, 129, 0.4);
+        border-color: var(--success);
         color: var(--success);
       }
     }
@@ -63,7 +62,7 @@
     margin: 0;
     padding: 16px 20px;
     overflow-x: auto;
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.6;
 
     code {

@@ -163,7 +163,7 @@
           @if (isDragging) {
             <div class="drag-drop-overlay">
               <i class="fa-solid fa-cloud-arrow-up fs-2 text-accent mb-2"></i>
-              <span class="fw-bold">Drop file here to encode or decode</span>
+              <span class="fw-medium">Drop file here to encode or decode</span>
             </div>
           }
           <textarea
@@ -239,7 +239,7 @@
           <div class="error-banner mb-3 animate-fade-in">
             <i class="fa-solid fa-triangle-exclamation text-rose me-2 fs-5"></i>
             <div>
-              <div class="fw-bold text-rose">Decoding Failed</div>
+              <div class="fw-medium text-rose">Decoding Failed</div>
               <div class="text-xs text-muted mt-1">{{ errorMessage }}</div>
             </div>
           </div>
@@ -250,7 +250,7 @@
           <div class="image-preview-banner mb-3 p-2 d-flex align-items-center gap-3 rounded animate-fade-in">
             <img [src]="previewImageUrl" alt="Base64 Image Preview" class="image-thumbnail">
             <div class="text-xs">
-              <div class="fw-bold text-emerald">Detected Base64 Image</div>
+              <div class="fw-medium text-emerald">Detected Base64 Image</div>
               <div class="text-muted">Live rendered thumbnail from decoded binary source</div>
             </div>
           </div>

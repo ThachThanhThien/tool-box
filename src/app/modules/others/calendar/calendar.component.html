@@ -10,7 +10,7 @@
         <span>{{ curYear - 1 }}</span>
       </button>
 
-      <div class="year-badge px-3 py-1 fw-bold fs-5 text-primary font-monospace">
+      <div class="year-badge px-3 py-1 fw-medium fs-5 text-primary font-monospace">
         {{ curYear }}
       </div>
 
@@ -35,7 +35,7 @@
       </div>
 
       <div class="d-flex align-items-center gap-1">
-        <label class="text-xs text-muted fw-semibold text-uppercase mb-0 me-1">Jump:</label>
+        <label class="text-xs text-muted fw-semibold mb-0 me-1">Jump:</label>
         <input type="number"
                class="form-control form-control-sm font-monospace text-center year-jump-input"
                [(ngModel)]="yearInput"
@@ -56,12 +56,12 @@
         <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
           <div class="d-flex align-items-center gap-2">
             <span class="month-num font-monospace text-muted text-xs">{{ month.index < 10 ? '0' + month.index : month.index }}</span>
-            <span class="month-name fw-bold text-primary">{{ month.name }}</span>
+            <span class="month-name fw-medium text-primary">{{ month.name }}</span>
           </div>
           <div class="d-flex align-items-center gap-1">
             <span class="badge bg-subtle text-muted text-xs">Q{{ month.quarter }}</span>
             @if (month.isCurrentMonth) {
-              <span class="badge bg-emerald-subtle text-emerald text-xs fw-bold">Now</span>
+              <span class="badge bg-emerald-subtle text-emerald text-xs fw-medium">Now</span>
             }
           </div>
         </div>

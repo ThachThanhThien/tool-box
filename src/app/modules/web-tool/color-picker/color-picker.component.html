@@ -2,20 +2,18 @@
 
 <div class="color-picker-hub fade-in">
   <div class="row g-4">
-    <!-- Left Column: Visual Picker & Canvas -->
     <div class="col-lg-6 col-12">
       <div class="tool-workspace-card">
         <div class="d-flex align-items-center justify-content-between mb-3">
-          <h3 class="card-section-title">Color Canvas &amp; Selector</h3>
+          <h3 class="card-section-title">Color selector</h3>
           @if (hasEyeDropper) {
             <button type="button" class="btn-action-pill" (click)="openEyeDropper()">
               <i class="fa-solid fa-eye-dropper"></i>
-              <span>Sample Screen Color</span>
+              <span>Pick from screen</span>
             </button>
           }
         </div>
 
-        <!-- Canvas and Spectrum -->
         <div class="canvas-wrapper">
           <div class="palette-container">
             <app-color-palette [hue]="hue" (color)="onSelectColor($event)"></app-color-palette>
@@ -25,9 +23,8 @@
           </div>
         </div>
 
-        <!-- Swatches / Preset Palettes -->
         <div class="preset-palettes-wrap mt-4">
-          <label class="preset-label">Curated Swatches:</label>
+          <label class="preset-label">Swatches</label>
           <div class="swatches-grid">
             @for (item of presetPalettes; track item.hex) {
               <button
@@ -45,9 +42,7 @@
       </div>
     </div>
 
-    <!-- Right Column: Color Formats, Direct Input & WCAG Contrast -->
     <div class="col-lg-6 col-12">
-      <!-- Live Preview Block -->
       <div class="tool-workspace-card mb-4">
         <div class="live-preview-box" [style.background]="hexValue">
           <div class="preview-overlay">
@@ -56,9 +51,8 @@
           </div>
         </div>
 
-        <!-- Direct HEX Input Bar -->
         <div class="direct-hex-bar mt-3">
-          <label class="form-label-sm">Hex Code:</label>
+          <label class="form-label-sm">Hex value</label>
           <div class="input-copy-group">
             <span class="input-prefix">#</span>
             <input
@@ -66,9 +60,9 @@
               class="direct-input font-mono"
               [ngModel]="hexValue.replace('#', '')"
               (ngModelChange)="onHexInput($event)"
-              placeholder="e.g. 6366f1"
+              placeholder="c2542d"
               maxlength="7">
-            <button type="button" class="copy-action-btn" (click)="copy('HEX', hexValue)" title="Copy HEX">
+            <button type="button" class="copy-action-btn" (click)="copy('HEX', hexValue)" title="Copy hex">
               <i class="fa-regular fa-copy"></i>
               <span>Copy</span>
             </button>
@@ -76,12 +70,11 @@
         </div>
       </div>
 
-      <!-- Color Formats Cards Grid -->
       <div class="formats-cards-grid">
         <div class="format-card hub-card">
           <div class="format-header">
             <span class="format-name">RGB</span>
-            <button class="mini-copy" (click)="copy('RGB', rgbValue)" title="Copy RGB">
+            <button type="button" class="mini-copy" (click)="copy('RGB', rgbValue)" title="Copy RGB">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
@@ -91,7 +84,7 @@
         <div class="format-card hub-card">
           <div class="format-header">
             <span class="format-name">HSL</span>
-            <button class="mini-copy" (click)="copy('HSL', hslValue)" title="Copy HSL">
+            <button type="button" class="mini-copy" (click)="copy('HSL', hslValue)" title="Copy HSL">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
@@ -101,7 +94,7 @@
         <div class="format-card hub-card">
           <div class="format-header">
             <span class="format-name">CMYK</span>
-            <button class="mini-copy" (click)="copy('CMYK', cmykValue)" title="Copy CMYK">
+            <button type="button" class="mini-copy" (click)="copy('CMYK', cmykValue)" title="Copy CMYK">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
@@ -111,7 +104,7 @@
         <div class="format-card hub-card">
           <div class="format-header">
             <span class="format-name">HSV</span>
-            <button class="mini-copy" (click)="copy('HSV', hsvValue)" title="Copy HSV">
+            <button type="button" class="mini-copy" (click)="copy('HSV', hsvValue)" title="Copy HSV">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
@@ -119,17 +112,16 @@
         </div>
       </div>
 
-      <!-- WCAG Contrast Verification Card -->
       <div class="tool-workspace-card mt-4">
-        <h3 class="card-section-title mb-3">WCAG Accessibility Contrast</h3>
+        <h3 class="card-section-title mb-3">Contrast check</h3>
         <div class="row g-3">
           <div class="col-6">
             <div class="contrast-tile white-bg" [style.color]="hexValue">
               <div class="tile-header">
-                <span class="bg-label">Against White (#FFF)</span>
-                <span class="ratio-val">{{ contrastWhite }}</span>
+                <span class="bg-label">On white</span>
+                <span class="ratio-val font-mono">{{ contrastWhite }}</span>
               </div>
-              <div class="tile-preview">Sample Text</div>
+              <div class="tile-preview">Sample text</div>
               <div class="compliance-badges">
                 <span class="tag-badge" [class.success]="passesWhiteAA" [class.danger]="!passesWhiteAA">
                   AA {{ passesWhiteAA ? 'Pass' : 'Fail' }}
@@ -141,10 +133,10 @@
           <div class="col-6">
             <div class="contrast-tile black-bg" [style.color]="hexValue">
               <div class="tile-header">
-                <span class="bg-label">Against Black (#000)</span>
-                <span class="ratio-val">{{ contrastBlack }}</span>
+                <span class="bg-label">On black</span>
+                <span class="ratio-val font-mono">{{ contrastBlack }}</span>
               </div>
-              <div class="tile-preview">Sample Text</div>
+              <div class="tile-preview">Sample text</div>
               <div class="compliance-badges">
                 <span class="tag-badge" [class.success]="passesBlackAA" [class.danger]="!passesBlackAA">
                   AA {{ passesBlackAA ? 'Pass' : 'Fail' }}
@@ -154,7 +146,6 @@
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </div>

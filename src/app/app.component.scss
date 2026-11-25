@@ -5,8 +5,8 @@
 }
 
 .sidebar-container {
-  width: 248px;
-  background: var(--bg-elevated);
+  width: 256px;
+  background: var(--bg-sidebar);
   border-right: 1px solid var(--border-subtle);
 }
 
@@ -22,12 +22,12 @@
 .top-header {
   height: 56px;
   flex-shrink: 0;
-  background: var(--bg-elevated);
+  background: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 0 16px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   z-index: 20;
 }
 
@@ -38,8 +38,14 @@
 
 .top-brand {
   display: inline-flex;
+  align-items: center;
+  gap: 8px;
   flex-shrink: 0;
   padding: 4px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .side-menu-toggle {
@@ -51,13 +57,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition-fast);
-  color: var(--text-primary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  color: var(--text-secondary);
   cursor: pointer;
   flex-shrink: 0;
 
   &:hover {
     background: var(--bg-surface);
+    color: var(--text-primary);
   }
 
   i {
@@ -67,30 +74,33 @@
 
 .content-wrapper {
   flex: 1;
-  padding: 28px 32px 48px;
+  padding: 28px 32px 64px;
   overflow-y: auto;
   position: relative;
   background: var(--bg-canvas);
 }
 
 .page-container {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
-// ─── Responsive ──────────────────────────────────────────────────
 @media (max-width: 991px) {
+  .top-header {
+    padding: 0 16px;
+  }
+
   .content-wrapper {
-    padding: 24px 20px 40px;
+    padding: 24px 20px 48px;
   }
 }
 
 @media (max-width: 576px) {
   .content-wrapper {
-    padding: 16px 16px 32px;
+    padding: 16px 16px 40px;
   }
 
   .top-header {
-    padding: 0 8px;
+    padding: 0 12px;
   }
 }

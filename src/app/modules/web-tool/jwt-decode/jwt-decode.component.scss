@@ -1,6 +1,6 @@
 .panel-heading {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0;
 }
@@ -9,7 +9,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-secondary);
 
   .legend-dot {
@@ -17,7 +17,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    margin-right: 3px;
+    margin-right: 4px;
 
     &.header-dot { background: var(--error); }
     &.payload-dot { background: var(--purple); }
@@ -28,35 +28,34 @@
 .jwt-textarea {
   width: 100%;
   background: var(--bg-input);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  padding: 12px 16px;
   color: var(--text-primary);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
   outline: none;
   resize: vertical;
-  transition: border-color var(--transition);
+  transition: border-color var(--transition-fast);
 
   &:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-subtle);
+    border-color: var(--border-focus);
   }
 }
 
 .token-color-preview {
-  margin-top: 10px;
-  padding: 12px 14px;
-  background: var(--bg-surface);
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--code-bg);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font-size: 12px;
   word-break: break-all;
   line-height: 1.6;
 
   .token-seg {
-    padding: 1px 3px;
-    border-radius: 3px;
+    padding: 1px 4px;
+    border-radius: var(--radius-xs);
 
     &.seg-header {
       color: var(--error);
@@ -83,13 +82,11 @@
 
   &.active {
     background: var(--success-subtle);
-    border: 1px solid var(--success);
     color: var(--success);
   }
 
   &.expired {
     background: var(--error-subtle);
-    border: 1px solid var(--error);
     color: var(--error);
   }
 
@@ -99,15 +96,17 @@
     gap: 6px;
     flex-wrap: wrap;
   }
+
+  .banner-status {
+    font-weight: 500;
+  }
 }
 
 .section-tag {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 3px 8px;
-  border-radius: var(--radius-xs);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
 
   &.header-tag {
     background: var(--error-subtle);
@@ -121,7 +120,7 @@
 }
 
 .claims-count {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
@@ -137,10 +136,9 @@
   th {
     text-align: left;
     padding: 8px 12px;
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 500;
     color: var(--text-muted);
-    text-transform: uppercase;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -150,14 +148,18 @@
     vertical-align: top;
   }
 
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
   .key-cell {
-    width: 130px;
+    width: 120px;
     color: var(--accent);
-    font-weight: 600;
+    font-weight: 500;
 
     .claim-key {
       cursor: help;
-      border-bottom: 1px dashed var(--text-muted);
+      border-bottom: 1px dashed var(--border-hover);
     }
   }
 
@@ -169,7 +171,12 @@
   .human-cell {
     .human-date {
       color: var(--cyan);
-      font-weight: 600;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .claim-desc {
+      color: var(--text-muted);
       font-size: 12px;
     }
   }

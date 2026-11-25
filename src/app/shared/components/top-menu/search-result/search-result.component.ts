@@ -41,7 +41,7 @@ export class SearchResultComponent {
     this.cdr.detectChanges();
     setTimeout(() => {
       this.searchInput?.nativeElement.focus();
-    }, 50);
+    }, 40);
   }
 
   close(): void {
@@ -49,8 +49,41 @@ export class SearchResultComponent {
   }
 
   performSearch(query: string): void {
-    this.searchResults = AppConst.searchTools(query);
+    const trimmed = query.trim();
+    if (!trimmed) {
+      const all = AppConst.getAllTools();
+      const recentLinks = this.historyService.recents();
+      const favLinks = this.historyService.favorites();
+      const prioritized: ToolItem[] = [];
+      const seen = new Set<string>();
+
+      for (const link of [...recentLinks, ...favLinks]) {
+        if (!seen.has(link)) {
+          const found = all.find(t => t.routerLink === link);
+          if (found) {
+            prioritized.push(found);
+            seen.add(link);
+          }
+        }
+      }
+      for (const tool of all) {
+        if (!seen.has(tool.routerLink)) {
+          prioritized.push(tool);
+        }
+      }
+      this.searchResults = prioritized;
+    } else {
+      this.searchResults = AppConst.searchTools(trimmed);
+    }
     this.selectedIndex = 0;
+  }
+
+  getCategoryKey(categoryName: string): string {
+    return AppConst.getCategoryKey(categoryName);
+  }
+
+  isRecent(link: string): boolean {
+    return this.historyService.recents().includes(link);
   }
 
   selectTool(tool: ToolItem): void {

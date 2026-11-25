@@ -1,20 +1,18 @@
 <app-page-header></app-page-header>
 
 <div class="jwt-hub-container fade-in">
-  <!-- Token Input Workspace -->
   <div class="tool-workspace-card mb-4">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-      <div class="d-flex align-items-center gap-2">
-        <h3 class="panel-heading">Encoded Token</h3>
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <h3 class="panel-heading">Encoded token</h3>
         <span class="segment-legend">
-          <span class="legend-dot header-dot"></span> Header
-          <span class="legend-dot payload-dot"></span> Payload
-          <span class="legend-dot sig-dot"></span> Signature
+          <span><span class="legend-dot header-dot"></span> Header</span>
+          <span><span class="legend-dot payload-dot"></span> Payload</span>
+          <span><span class="legend-dot sig-dot"></span> Signature</span>
         </span>
       </div>
       <div class="d-flex align-items-center gap-1">
         <button type="button" class="btn-secondary btn-sm" (click)="loadSample()">
-          <i class="fa-solid fa-flask"></i>
           <span>Sample</span>
         </button>
         <button type="button" class="btn-ghost btn-sm" (click)="clear()" [disabled]="!jwtToken">
@@ -24,54 +22,48 @@
       </div>
     </div>
 
-    <!-- Token Textarea / Colorized Visualizer -->
     <div class="token-input-wrap">
       <textarea
         class="jwt-textarea font-mono"
         rows="4"
         [(ngModel)]="jwtToken"
         (ngModelChange)="onTokenChange()"
-        placeholder="Paste your Bearer / JWT token here..."
+        placeholder="Paste JWT or Bearer token"
         spellcheck="false">
       </textarea>
     </div>
 
-    <!-- Segment Highlight Preview -->
     @if (tokenHeaderPart && tokenPayloadPart && tokenSignaturePart) {
       <div class="token-color-preview font-mono">
         <span class="token-seg seg-header">{{ tokenHeaderPart }}</span>.<span class="token-seg seg-payload">{{ tokenPayloadPart }}</span>.<span class="token-seg seg-sig">{{ tokenSignaturePart }}</span>
       </div>
     }
 
-    <!-- Expiration Status Banner -->
     @if (hasExpiration) {
       <div class="expiration-status-banner mt-3" [class.expired]="isExpired" [class.active]="!isExpired">
         <i [class]="isExpired ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check'"></i>
         <div class="banner-text">
-          <strong>{{ isExpired ? 'Token Expired' : 'Token Active & Valid' }}</strong>
+          <span class="banner-status">{{ isExpired ? 'Token expired' : 'Token active' }}</span>
           <span>— {{ expirationText }}</span>
         </div>
       </div>
     }
 
-    <!-- Error Alert -->
     @if (errorMessage) {
-      <div class="error-banner mt-3">
+      <div class="notice error mt-3">
         <i class="fa-solid fa-triangle-exclamation"></i>
         <span>{{ errorMessage }}</span>
       </div>
     }
   </div>
 
-  <!-- Decoded Details (Header & Payload) -->
-  <div class="row g-4">
-    <!-- Header Claims -->
+  <div class="row g-4 align-items-start">
     <div class="col-lg-5 col-12">
-      <div class="tool-workspace-card h-100">
+      <div class="tool-workspace-card">
         <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
             <span class="section-tag header-tag">Header</span>
-            <span class="claims-count">{{ headerClaims.length }} claims</span>
+            <span class="claims-count font-mono">{{ headerClaims.length }}</span>
           </div>
           <button
             type="button"
@@ -105,18 +97,17 @@
             </table>
           </div>
         } @else {
-          <div class="empty-claims">No header data available.</div>
+          <div class="empty-claims">No header claims</div>
         }
       </div>
     </div>
 
-    <!-- Payload Claims -->
     <div class="col-lg-7 col-12">
-      <div class="tool-workspace-card h-100">
+      <div class="tool-workspace-card">
         <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
-            <span class="section-tag payload-tag">Payload (Data Claims)</span>
-            <span class="claims-count">{{ payloadClaims.length }} claims</span>
+            <span class="section-tag payload-tag">Payload</span>
+            <span class="claims-count font-mono">{{ payloadClaims.length }}</span>
           </div>
           <button
             type="button"
@@ -124,7 +115,7 @@
             (click)="copyJson(payloadClaims, 'Payload')"
             [disabled]="!payloadClaims.length">
             <i class="fa-regular fa-copy"></i>
-            <span>Copy Payload JSON</span>
+            <span>Copy payload</span>
           </button>
         </div>
 
@@ -135,7 +126,7 @@
                 <tr>
                   <th>Claim</th>
                   <th>Value</th>
-                  <th>Interpreted Value</th>
+                  <th>Meaning</th>
                 </tr>
               </thead>
               <tbody>
@@ -149,7 +140,7 @@
                       @if (c.humanFormatted) {
                         <span class="human-date">{{ c.humanFormatted }}</span>
                       } @else {
-                        <span class="text-muted" style="font-size: 11.5px;">{{ c.description }}</span>
+                        <span class="claim-desc">{{ c.description }}</span>
                       }
                     </td>
                   </tr>
@@ -158,7 +149,7 @@
             </table>
           </div>
         } @else {
-          <div class="empty-claims">No payload claims available.</div>
+          <div class="empty-claims">No payload claims</div>
         }
       </div>
     </div>

@@ -5,7 +5,7 @@
       (click)="$event.stopPropagation()"
       role="dialog"
       aria-modal="true"
-      aria-label="Search tools">
+      aria-label="Find a tool">
 
       <div class="palette-input-wrap">
         <i class="fa-solid fa-magnifying-glass palette-icon"></i>
@@ -13,13 +13,15 @@
           #searchInput
           type="text"
           class="palette-input"
-          placeholder="Search tools"
-          aria-label="Search tools"
+          placeholder="Search by name or task (e.g. hex, base64, timer)"
+          aria-label="Find a tool"
           [(ngModel)]="searchedText"
           (ngModelChange)="performSearch($event)"
           spellcheck="false"
           autocomplete="off">
-        <button type="button" class="esc-badge" (click)="close()" aria-label="Close search">Esc</button>
+        <button type="button" class="esc-badge" (click)="close()" aria-label="Close search">
+          <kbd>Esc</kbd>
+        </button>
       </div>
 
       <div class="palette-results-container" #resultsList>
@@ -30,23 +32,29 @@
             [class.selected]="idx === selectedIndex"
             (mouseenter)="selectedIndex = idx"
             (click)="selectTool(tool)">
-            <i [class]="tool.faIcon + ' tool-icon'"></i>
+            <span class="tool-icon-box">
+              <i [class]="tool.faIcon"></i>
+            </span>
             <span class="tool-info">
               <span class="tool-name">{{ tool.name }}</span>
               <span class="tool-desc">{{ tool.description }}</span>
             </span>
-            <span class="tool-category">{{ tool.category }}</span>
+            <span class="tool-meta">
+              <span class="cat-dot" [attr.data-cat]="getCategoryKey(tool.category)"></span>
+              <span class="tool-category">{{ tool.category }}</span>
+            </span>
           </button>
         } @empty {
           <div class="palette-empty-state">
-            <p>No tools match "{{ searchedText }}".</p>
+            <p>No tools match "{{ searchedText }}"</p>
           </div>
         }
       </div>
 
       <div class="palette-footer">
-        <span><kbd>↑</kbd> <kbd>↓</kbd> to move</span>
-        <span><kbd>↵</kbd> to open</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
       </div>
     </div>
   </div>

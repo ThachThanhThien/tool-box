@@ -34,6 +34,12 @@ export class JsonFormatterComponent implements OnInit {
     this.loadSample();
   }
 
+  get indentLabel(): string {
+    if (this.indentOption === 'min') return 'Minified';
+    if (this.indentOption === 'tab') return 'Tab indent';
+    return `${this.indentOption} spaces`;
+  }
+
   onJsonInput(): void {
     if (!this.rawJson.trim()) {
       this.parsedJsonObj = null;
@@ -57,6 +63,9 @@ export class JsonFormatterComponent implements OnInit {
 
   setIndent(option: '2' | '4' | 'tab' | 'min'): void {
     this.indentOption = option;
+    if (this.viewMode === 'tree') {
+      this.viewMode = 'raw';
+    }
     if (this.isValidJson && this.parsedJsonObj !== null) {
       this.formatOutput();
     }
@@ -80,25 +89,18 @@ export class JsonFormatterComponent implements OnInit {
 
   loadSample(): void {
     const sample = {
-      project: "ToolHub Studio",
-      version: "2.0.0",
-      active: true,
-      features: [
-        "Color Palette & WCAG",
-        "Base64 Safe UTF-8",
-        "JSON Interactive Viewer",
-        "JWT Token Inspector",
-        "Text Diff Highlighting"
-      ],
-      author: {
-        name: "Antigravity Engineering",
-        role: "Senior Frontend Specialist",
-        verified: true
+      orderId: 'ORD-4821',
+      status: 'shipped',
+      paid: true,
+      customer: {
+        name: 'Hannah Lind',
+        email: 'hannah@northmill.co'
       },
-      stats: {
-        rating: 4.95,
-        dailyRuns: 14200
-      }
+      items: [
+        { sku: 'NB-A5', title: 'Dot-grid notebook', qty: 2, unitPrice: 14.5 },
+        { sku: 'PN-04', title: 'Fine pigment pen', qty: 3, unitPrice: 4.0 }
+      ],
+      total: 41.0
     };
     this.rawJson = JSON.stringify(sample, null, 2);
     this.onJsonInput();
@@ -115,7 +117,7 @@ export class JsonFormatterComponent implements OnInit {
       if (text) {
         this.rawJson = text;
         this.onJsonInput();
-        this.snackBar.open('Pasted JSON from clipboard', '', { duration: 2000 });
+        this.snackBar.open('Pasted from clipboard', '', { duration: 2000 });
       }
     } catch {
       this.snackBar.open('Unable to read clipboard', '', { duration: 2000 });
@@ -125,6 +127,6 @@ export class JsonFormatterComponent implements OnInit {
   copy(): void {
     if (!this.formattedOutput) return;
     copyToClipboard(this.formattedOutput);
-    this.snackBar.open('Copied formatted JSON to clipboard', '', { duration: 2000 });
+    this.snackBar.open('Copied formatted JSON', '', { duration: 2000 });
   }
 }

@@ -1,6 +1,6 @@
 .card-section-title {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0;
 }
@@ -14,12 +14,7 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
 
-  .palette-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
+  .palette-container,
   .slider-container {
     width: 100%;
     display: flex;
@@ -29,11 +24,9 @@
 
 .preset-palettes-wrap {
   .preset-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
     margin-bottom: 8px;
     display: block;
   }
@@ -49,51 +42,47 @@
       border-radius: var(--radius-sm);
       border: 2px solid transparent;
       cursor: pointer;
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
 
       &:hover {
-        transform: scale(1.15);
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        transform: scale(1.08);
       }
 
       &.selected {
-        border-color: #ffffff;
-        box-shadow: 0 0 0 2px var(--accent);
+        border-color: var(--bg-card);
+        outline: 2px solid var(--accent);
       }
     }
   }
 }
 
 .live-preview-box {
-  height: 100px;
+  height: 112px;
   border-radius: var(--radius-md);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: flex-end;
   padding: 12px 16px;
-  transition: background-color var(--transition);
+  transition: background-color var(--transition-fast);
 
   .preview-overlay {
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(22, 21, 19, 0.82);
     border-radius: var(--radius-sm);
     padding: 6px 12px;
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: 12px;
 
     .preview-hex {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      color: #fdfbf7;
       font-family: var(--font-mono);
-      text-transform: uppercase;
     }
 
     .preview-rgb {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      color: rgba(253, 251, 247, 0.78);
       font-family: var(--font-mono);
     }
   }
@@ -101,10 +90,10 @@
 
 .direct-hex-bar {
   .form-label-sm {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 500;
     color: var(--text-secondary);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     display: block;
   }
 
@@ -113,20 +102,20 @@
     align-items: center;
     background: var(--bg-input);
     border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    transition: border-color var(--transition);
+    transition: border-color var(--transition-fast);
 
     &:focus-within {
-      border-color: var(--accent);
+      border-color: var(--border-focus);
     }
 
     .input-prefix {
-      padding: 0 10px 0 14px;
+      padding: 0 8px 0 12px;
       font-size: 14px;
       font-family: var(--font-mono);
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .direct-input {
@@ -147,11 +136,11 @@
       border: none;
       border-left: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       padding: 8px 14px;
       cursor: pointer;
-      transition: all var(--transition);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
 
       &:hover {
         background: var(--bg-surface-hover);
@@ -167,7 +156,7 @@
   gap: 12px;
 
   .format-card {
-    padding: 12px 14px;
+    padding: 12px 16px;
 
     .format-header {
       display: flex;
@@ -176,11 +165,9 @@
       margin-bottom: 4px;
 
       .format-name {
-        font-size: 11px;
-        font-weight: 700;
+        font-size: 12px;
+        font-weight: 500;
         color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
       }
 
       .mini-copy {
@@ -188,8 +175,9 @@
         border: none;
         color: var(--text-muted);
         cursor: pointer;
-        padding: 2px 4px;
-        font-size: 12px;
+        padding: 4px;
+        font-size: 13px;
+        transition: color var(--transition-fast);
 
         &:hover {
           color: var(--accent);
@@ -200,7 +188,7 @@
     .format-val {
       font-size: 13px;
       color: var(--text-primary);
-      font-weight: 600;
+      font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -217,41 +205,40 @@
   gap: 8px;
 
   &.white-bg {
-    --success: #047857;
-    --success-subtle: rgba(4, 120, 87, 0.1);
-    --error: #be123c;
-    --error-subtle: rgba(190, 18, 60, 0.09);
+    --success: #168049;
+    --success-subtle: rgba(22, 128, 73, 0.1);
+    --error: #c53030;
+    --error-subtle: rgba(197, 48, 48, 0.1);
     background: #ffffff;
-    .tile-header .bg-label { color: #52525b; }
-    .tile-header .ratio-val { color: #18181b; }
+    .tile-header .bg-label { color: #5e554a; }
+    .tile-header .ratio-val { color: #1f1b16; }
   }
 
   &.black-bg {
-    --success: #34d399;
-    --success-subtle: rgba(52, 211, 153, 0.14);
-    --error: #fb7185;
-    --error-subtle: rgba(251, 113, 133, 0.14);
-    background: #000000;
-    .tile-header .bg-label { color: #b6b6c0; }
-    .tile-header .ratio-val { color: #f4f4f5; }
+    --success: #4cc38a;
+    --success-subtle: rgba(76, 195, 138, 0.14);
+    --error: #e5484d;
+    --error-subtle: rgba(229, 72, 77, 0.14);
+    background: #12110f;
+    .tile-header .bg-label { color: #aaa398; }
+    .tile-header .ratio-val { color: #efe9de; }
   }
 
   .tile-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11.5px;
+    font-size: 12px;
 
     .ratio-val {
-      font-weight: 700;
-      font-family: var(--font-mono);
+      font-weight: 500;
     }
   }
 
   .tile-preview {
     font-size: 18px;
-    font-weight: 700;
-    line-height: 1.2;
-    padding: 6px 0;
+    font-weight: 500;
+    line-height: 1.25;
+    padding: 4px 0;
   }
 }

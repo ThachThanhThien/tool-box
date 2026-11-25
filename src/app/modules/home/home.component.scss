@@ -5,65 +5,235 @@
 }
 
 .hub-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hub-heading-block {
   h1 {
-    margin-bottom: 2px;
+    margin: 0 0 4px;
   }
 
   p {
+    font-size: 15px;
+    color: var(--text-secondary);
     margin: 0;
   }
 }
 
-.hub-section {
+.hub-finder-bar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-
-  .section-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    letter-spacing: 0;
-    margin: 0;
-  }
+  gap: 12px;
 }
 
-// ─── Recent Tools Row ────────────────────────────────────────────
-.recent-tools-row {
+.inline-search-wrap {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  max-width: 480px;
 
-  .recent-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 32px;
-    padding: 4px 12px;
+  .inline-search-icon {
+    position: absolute;
+    left: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .inline-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 36px 0 36px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
     color: var(--text-primary);
-    font-size: 13px;
-    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-shadow: var(--shadow-sm);
     transition: border-color var(--transition-fast);
 
-    &:hover {
+    &::placeholder {
+      color: var(--text-muted);
+    }
+
+    &:hover:not(:focus) {
       border-color: var(--border-hover);
     }
 
-    i {
-      font-size: 12px;
-      color: var(--text-muted);
+    &:focus {
+      border-color: var(--border-focus);
+    }
+  }
+
+  .clear-search-btn {
+    position: absolute;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+
+    &:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
     }
   }
 }
 
-// ─── Tools Grid ──────────────────────────────────────────────────
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+
+  &:hover {
+    background: var(--bg-surface);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+  }
+
+  &.active {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--text-inverse);
+
+    .tab-count {
+      color: var(--text-inverse);
+      opacity: 0.72;
+    }
+
+    .tab-star {
+      color: var(--text-inverse);
+    }
+  }
+
+  .tab-star {
+    font-size: 11px;
+    color: var(--warning);
+  }
+
+  .tab-count {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+}
+
+// ─── Quick Access Workbench Tray ─────────────────────────────────
+.workbench-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.tray-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tray-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.quick-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+
+  &:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--border-default);
+
+    .chip-icon {
+      color: var(--accent);
+    }
+  }
+
+  .chip-icon {
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+  }
+}
+
+// ─── Sections & Cards ────────────────────────────────────────────
+.hub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .section-count {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+}
+
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
+  gap: 12px;
 }
 
 .tool-card {
@@ -71,6 +241,7 @@
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 
   &:hover {
@@ -81,6 +252,10 @@
       background: var(--accent-subtle);
       color: var(--accent);
     }
+
+    .star-toggle-btn {
+      opacity: 1;
+    }
   }
 
   .tool-card-link {
@@ -88,7 +263,7 @@
     align-items: flex-start;
     gap: 12px;
     height: 100%;
-    padding: 12px 40px 12px 12px;
+    padding: 16px 44px 16px 16px;
     border-radius: inherit;
     color: inherit;
     text-decoration: none;
@@ -100,11 +275,11 @@
     flex-shrink: 0;
     border-radius: var(--radius-md);
     background: var(--bg-surface);
-    color: var(--text-primary);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 15px;
     transition: background-color var(--transition-fast), color var(--transition-fast);
   }
 
@@ -112,58 +287,94 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 4px;
+  }
+
+  .tool-card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .tool-card-title {
     font-size: 14px;
     font-weight: 500;
     color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .tool-card-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
   }
 
   .tool-card-desc {
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.45;
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
 
   .star-toggle-btn {
     position: absolute;
-    top: 6px;
-    right: 6px;
-    width: 30px;
-    height: 30px;
-    border-radius: var(--radius-sm);
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
     background: transparent;
     border: none;
     color: var(--text-muted);
+    opacity: 0.45;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
+    font-size: 13px;
     transition: background-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
       background: var(--bg-surface);
       color: var(--warning);
     }
   }
 
   &.pinned .star-toggle-btn {
+    opacity: 1;
     color: var(--warning);
   }
+}
 
-  // Touch screens have no hover, so the star stays visible there
-  @media (hover: hover) {
-    &:not(.pinned):not(:hover) .star-toggle-btn:not(:focus-visible) {
-      opacity: 0;
-    }
+.empty-filter-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  text-align: center;
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
   }
 }
 
 @media (max-width: 576px) {
   .tools-grid {
     grid-template-columns: 1fr;
+  }
+
+  .workbench-tray {
+    padding: 12px 16px;
   }
 }

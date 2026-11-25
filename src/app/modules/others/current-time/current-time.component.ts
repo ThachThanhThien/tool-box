@@ -76,21 +76,21 @@ export class CurrentTimeComponent extends AppBaseComponent implements OnInit, On
 
   private updateWorldClocks() {
     const zones = [
-      { city: 'UTC / GMT', country: 'Coordinated Universal', timeZone: 'UTC' },
-      { city: 'San Francisco', country: 'United States (PT)', timeZone: 'America/Los_Angeles' },
-      { city: 'New York', country: 'United States (ET)', timeZone: 'America/New_York' },
-      { city: 'London', country: 'United Kingdom (GMT/BST)', timeZone: 'Europe/London' },
-      { city: 'Tokyo', country: 'Japan (JST)', timeZone: 'Asia/Tokyo' }
+      { city: 'UTC', country: 'Universal time', timeZone: 'UTC' },
+      { city: 'San Francisco', country: 'United States', timeZone: 'America/Los_Angeles' },
+      { city: 'New York', country: 'United States', timeZone: 'America/New_York' },
+      { city: 'London', country: 'United Kingdom', timeZone: 'Europe/London' },
+      { city: 'Tokyo', country: 'Japan', timeZone: 'Asia/Tokyo' }
     ];
 
     this.worldClocks = zones.map(z => {
       const now = new Date();
-      const timeFmt = new Intl.DateTimeFormat('en-US', {
+      const timeFmt = new Intl.DateTimeFormat('en-GB', {
         timeZone: z.timeZone,
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: true
+        hour12: false
       }).format(now);
 
       const dateFmt = new Intl.DateTimeFormat('en-US', {

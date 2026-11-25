@@ -24,6 +24,10 @@ export class PageHeaderComponent {
     return AppConst.getToolByLink(this.toolLink);
   }
 
+  get categoryKey(): string {
+    return this.tool ? AppConst.getCategoryKey(this.tool.category) : '';
+  }
+
   isFavorite(): boolean {
     return this.historyService ? this.historyService.isFavorite(this.toolLink) : false;
   }

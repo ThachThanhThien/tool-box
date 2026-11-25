@@ -1,48 +1,42 @@
 <app-page-header></app-page-header>
 
 <div class="word-counter-hub fade-in">
-  <!-- Statistics Overview Grid -->
   <div class="stats-counter-grid mb-4">
     <div class="stat-card hub-card">
-      <span class="stat-number text-accent">{{ wordNumber }}</span>
+      <span class="stat-number text-accent tabular-nums">{{ wordNumber }}</span>
       <span class="stat-label">Words</span>
     </div>
     <div class="stat-card hub-card">
-      <span class="stat-number">{{ characterNumber }}</span>
+      <span class="stat-number tabular-nums">{{ characterNumber }}</span>
       <span class="stat-label">Characters</span>
     </div>
     <div class="stat-card hub-card">
-      <span class="stat-number">{{ charNoSpacesNumber }}</span>
-      <span class="stat-label">Chars (No Spaces)</span>
+      <span class="stat-number tabular-nums">{{ charNoSpacesNumber }}</span>
+      <span class="stat-label">Without spaces</span>
     </div>
     <div class="stat-card hub-card">
-      <span class="stat-number">{{ sentenceNumber }}</span>
+      <span class="stat-number tabular-nums">{{ sentenceNumber }}</span>
       <span class="stat-label">Sentences</span>
     </div>
     <div class="stat-card hub-card">
-      <span class="stat-number">{{ paragraphNumber }}</span>
+      <span class="stat-number tabular-nums">{{ paragraphNumber }}</span>
       <span class="stat-label">Paragraphs</span>
     </div>
     <div class="stat-card hub-card">
-      <span class="stat-number">{{ readingTimeMin }} min</span>
-      <span class="stat-label">Reading Time</span>
+      <span class="stat-number tabular-nums">{{ readingTimeMin }} min</span>
+      <span class="stat-label">Reading time</span>
     </div>
   </div>
 
-  <!-- Text Input Workstation -->
   <div class="tool-workspace-card mb-4">
-    <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+    <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
       <div class="d-flex align-items-center gap-2">
-        <h3 class="panel-heading">Content Editor</h3>
-        <span class="speaking-badge">
-          <i class="fa-solid fa-microphone me-1"></i>
-          ~{{ speakingTimeMin }} min speaking
-        </span>
+        <h3 class="panel-heading">Text</h3>
+        <span class="speaking-badge tabular-nums">~{{ speakingTimeMin }} min speaking</span>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <button type="button" class="btn-secondary btn-sm" (click)="cleanWhitespace()" [disabled]="!value" title="Normalize and trim spaces">
-          <i class="fa-solid fa-broom"></i>
-          <span>Trim Spaces</span>
+        <button type="button" class="btn-secondary btn-sm" (click)="cleanWhitespace()" [disabled]="!value" title="Normalize spaces">
+          <span>Trim spaces</span>
         </button>
         <button type="button" class="btn-ghost btn-sm" (click)="paste()" title="Paste from clipboard">
           <i class="fa-regular fa-paste"></i>
@@ -64,20 +58,19 @@
       rows="12"
       [(ngModel)]="value"
       (ngModelChange)="count()"
-      placeholder="Start typing or paste your text here to analyze in real time..."
+      placeholder="Type or paste text to count"
       spellcheck="true">
     </textarea>
   </div>
 
-  <!-- Keyword Frequency Breakdown -->
   @if (topKeywords.length > 0) {
     <div class="tool-workspace-card">
-      <h3 class="panel-heading mb-3">Top Keyword Frequencies</h3>
+      <h3 class="panel-heading mb-3">Top keywords</h3>
       <div class="keywords-row">
         @for (item of topKeywords; track item.word) {
           <div class="keyword-chip">
             <span class="kw-word">{{ item.word }}</span>
-            <span class="kw-count">{{ item.count }}</span>
+            <span class="kw-count font-mono">{{ item.count }}</span>
           </div>
         }
       </div>

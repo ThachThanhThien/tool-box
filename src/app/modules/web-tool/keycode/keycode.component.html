@@ -82,9 +82,9 @@
             @for (item of history; track item.time + item.code) {
               <tr>
                 <td class="text-muted font-mono" style="font-size: 12px;">{{ item.time }}</td>
-                <td class="font-mono fw-bold text-primary">{{ item.key }}</td>
+                <td class="font-mono fw-medium text-primary">{{ item.key }}</td>
                 <td class="font-mono text-secondary">{{ item.code }}</td>
-                <td class="font-mono text-accent fw-bold">{{ item.keyCode }}</td>
+                <td class="font-mono text-accent fw-medium">{{ item.keyCode }}</td>
                 <td>
                   <div class="d-flex gap-1">
                     @if (item.shift) { <span class="tag-badge">Shift</span> }

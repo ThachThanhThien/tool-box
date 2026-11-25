@@ -1,40 +1,36 @@
 .digital-dial-container {
-  background: var(--bg-input);
-  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 36px 20px;
-  position: relative;
-  overflow: hidden;
+}
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 50%, var(--accent-subtle) 0%, transparent 70%);
-    opacity: 0.4;
-    pointer-events: none;
-  }
+.panel-heading {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
 .digital-time-display {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 56px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   display: flex;
   align-items: baseline;
   justify-content: center;
   line-height: 1;
-  letter-spacing: -1px;
+  letter-spacing: -0.02em;
 
-  .colon, .dot {
-    opacity: 0.5;
+  .colon,
+  .dot {
+    color: var(--text-muted);
     margin: 0 4px;
   }
 
   .digit-ms {
-    font-size: 34px;
-    opacity: 0.75;
+    font-size: 32px;
+    color: var(--text-secondary);
     width: 48px;
     text-align: left;
   }
@@ -43,74 +39,68 @@
 .status-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
   color: var(--text-muted);
 
-  .pulse-dot {
-    font-size: 8px;
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
   }
 
   &.running {
     background: var(--success-subtle);
-    border-color: var(--success);
+    border-color: transparent;
     color: var(--success);
-
-    .pulse-dot {
-      animation: pulse 1.2s infinite ease-in-out;
-    }
   }
 
   &.paused {
     background: var(--warning-subtle);
-    border-color: var(--warning);
+    border-color: transparent;
     color: var(--warning);
   }
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
-}
-
-.keyboard-hints kbd {
-  background: var(--bg-input);
-  border: 1px solid var(--border-default);
-  border-radius: 4px;
-  padding: 2px 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--text-secondary);
+.keyboard-hints {
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
 }
 
 .stat-pill {
-  background: var(--bg-input);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
+  gap: 4px;
 
   .stat-label {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-muted);
-    font-weight: 600;
-    text-transform: uppercase;
   }
 
   .stat-value {
-    font-size: 16px;
-    font-weight: 700;
-    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 500;
   }
 }
 
 .lap-table {
   font-size: 13px;
+
+  th {
+    font-weight: 500;
+  }
 
   tr.table-success-subtle td {
     background: var(--success-subtle) !important;
@@ -127,7 +117,7 @@
 
     .digit-ms {
       font-size: 24px;
-      width: 34px;
+      width: 36px;
     }
   }
 }

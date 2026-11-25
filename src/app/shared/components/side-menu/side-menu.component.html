@@ -1,43 +1,78 @@
 <div class="side-menu-container">
   <a routerLink="/" class="sidebar-brand" title="All tools">
     <img src="assets/brand/logo-icon.svg" alt="" width="24" height="24">
-    <span>ToolHub Studio</span>
+    <span class="brand-name">ToolHub Studio</span>
   </a>
 
   <nav class="menu-categories-list" aria-label="Tools">
     <a routerLink="/" class="side-tool-link all-tools" [class.active]="isRouteActive('')">
-      <i class="fa-solid fa-table-cells-large tool-item-icon"></i>
+      <span class="tool-icon-box"><i class="fa-solid fa-table-cells-large"></i></span>
       <span class="tool-item-name">All tools</span>
-      <span class="tool-count">{{ totalToolsCount }}</span>
+      <span class="tool-count font-mono">{{ totalToolsCount }}</span>
     </a>
 
-    @for (group of menu; track group.name) {
-      <div class="side-menu-group">
-        <button
-          class="group-header-btn"
-          type="button"
-          (click)="toggleGroup(group)"
-          [attr.aria-expanded]="group.isExpanded">
-          <span>{{ group.name }}</span>
-          <i class="fa-solid fa-chevron-right chevron-icon" [class.rotated]="group.isExpanded"></i>
-        </button>
-
-        @if (group.isExpanded) {
-          <div class="group-items-list">
-            @for (item of group.items; track item.routerLink) {
-              <a
-                class="side-tool-link"
-                [class.active]="isRouteActive(item.routerLink)"
-                [attr.aria-current]="isRouteActive(item.routerLink) ? 'page' : null"
-                [routerLink]="item.routerLink"
-                [title]="item.description">
-                <i [class]="item.faIcon + ' tool-item-icon'"></i>
-                <span class="tool-item-name">{{ item.name }}</span>
-              </a>
-            }
-          </div>
-        }
+    @if (pinnedTools.length > 0) {
+      <div class="side-section">
+        <div class="side-section-label">
+          <span>Pinned</span>
+          <span class="section-count font-mono">{{ pinnedTools.length }}</span>
+        </div>
+        <div class="group-items-list">
+          @for (item of pinnedTools; track item.routerLink) {
+            <a
+              class="side-tool-link"
+              [class.active]="isRouteActive(item.routerLink)"
+              [attr.aria-current]="isRouteActive(item.routerLink) ? 'page' : null"
+              [routerLink]="item.routerLink"
+              [title]="item.description">
+              <span class="tool-icon-box"><i [class]="item.faIcon"></i></span>
+              <span class="tool-item-name">{{ item.name }}</span>
+              <span class="cat-dot" [attr.data-cat]="getCategoryKey(item.category)"></span>
+            </a>
+          }
+        </div>
       </div>
     }
+
+    <div class="side-section">
+      <div class="side-section-label">
+        <span>Categories</span>
+      </div>
+
+      @for (group of menu; track group.name) {
+        <div class="side-menu-group">
+          <button
+            class="group-header-btn"
+            type="button"
+            (click)="toggleGroup(group)"
+            [attr.aria-expanded]="group.isExpanded">
+            <span class="group-header-left">
+              <span class="cat-dot" [attr.data-cat]="group.categoryKey"></span>
+              <span>{{ group.name }}</span>
+            </span>
+            <span class="group-header-right">
+              <span class="group-count font-mono">{{ group.items.length }}</span>
+              <i class="fa-solid fa-chevron-right chevron-icon" [class.rotated]="group.isExpanded"></i>
+            </span>
+          </button>
+
+          @if (group.isExpanded) {
+            <div class="group-items-list">
+              @for (item of group.items; track item.routerLink) {
+                <a
+                  class="side-tool-link"
+                  [class.active]="isRouteActive(item.routerLink)"
+                  [attr.aria-current]="isRouteActive(item.routerLink) ? 'page' : null"
+                  [routerLink]="item.routerLink"
+                  [title]="item.description">
+                  <span class="tool-icon-box"><i [class]="item.faIcon"></i></span>
+                  <span class="tool-item-name">{{ item.name }}</span>
+                </a>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
   </nav>
 </div>

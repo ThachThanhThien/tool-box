@@ -7,18 +7,16 @@
   align-items: flex-end;
   padding: 16px 20px;
   position: relative;
-  transition: all var(--transition);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
   .preview-overlay-info {
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(22, 21, 19, 0.82);
     border-radius: var(--radius-sm);
-    padding: 6px 14px;
+    padding: 6px 12px;
     max-width: 100%;
 
     .preview-style-text {
-      color: #ffffff;
+      color: #fdfbf7;
       font-size: 13px;
       word-break: break-all;
     }
@@ -27,7 +25,7 @@
 
 .panel-heading {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0;
 }
@@ -41,7 +39,7 @@
 
 .angle-badge {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--accent);
   background: var(--accent-subtle);
   padding: 2px 7px;
@@ -65,7 +63,7 @@
     padding: 6px 12px;
     border-radius: var(--radius-xs);
     cursor: pointer;
-    transition: all var(--transition);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
     &:hover {
       color: var(--text-primary);
@@ -86,7 +84,7 @@
   font-size: 11px;
   padding: 3px 8px;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
   &:hover {
     color: var(--text-primary);

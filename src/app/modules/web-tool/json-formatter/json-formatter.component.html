@@ -1,70 +1,51 @@
 <app-page-header></app-page-header>
 
 <div class="json-hub-container fade-in">
-  <!-- Toolbar Card -->
-  <div class="tool-workspace-card mb-4">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-      <!-- Status Badge & Format Options -->
-      <div class="d-flex align-items-center gap-2 flex-wrap">
+  <div class="tool-workspace-card toolbar-card">
+    <div class="toolbar-row">
+      <div class="toolbar-group">
         <span class="tag-badge" [class.success]="isValidJson && !!rawJson" [class.danger]="!isValidJson">
           <i [class]="isValidJson ? 'fa-solid fa-check' : 'fa-solid fa-xmark'"></i>
-          {{ !rawJson ? 'Ready' : (isValidJson ? 'Valid JSON' : 'Syntax Error') }}
+          {{ !rawJson ? 'Ready' : (isValidJson ? 'Valid JSON' : 'Syntax error') }}
         </span>
 
-        <!-- Indentation Selector -->
-        <div class="btn-group-pill">
+        <div class="segmented" role="group" aria-label="View mode">
           <button
             type="button"
-            class="pill-btn"
-            [class.active]="indentOption === '2'"
-            (click)="setIndent('2')">
-            2 Spaces
-          </button>
-          <button
-            type="button"
-            class="pill-btn"
-            [class.active]="indentOption === '4'"
-            (click)="setIndent('4')">
-            4 Spaces
-          </button>
-          <button
-            type="button"
-            class="pill-btn"
-            [class.active]="indentOption === 'tab'"
-            (click)="setIndent('tab')">
-            Tabs
-          </button>
-          <button
-            type="button"
-            class="pill-btn"
-            [class.active]="indentOption === 'min'"
-            (click)="setIndent('min')">
-            Minify
-          </button>
-        </div>
-      </div>
-
-      <!-- View Mode & Utility Actions -->
-      <div class="d-flex align-items-center gap-2 flex-wrap">
-        <div class="btn-group-pill">
-          <button
-            type="button"
-            class="pill-btn"
+            class="seg-btn"
             [class.active]="viewMode === 'tree'"
             (click)="viewMode = 'tree'">
-            <i class="fa-solid fa-folder-tree me-1"></i> Tree View
+            Tree
           </button>
           <button
             type="button"
-            class="pill-btn"
+            class="seg-btn"
             [class.active]="viewMode === 'raw'"
             (click)="viewMode = 'raw'">
-            <i class="fa-solid fa-code me-1"></i> Code View
+            Code
           </button>
         </div>
 
+        @if (viewMode === 'raw') {
+          <div class="segmented" role="group" aria-label="Indentation">
+            <button type="button" class="seg-btn" [class.active]="indentOption === '2'" (click)="setIndent('2')">
+              2 spaces
+            </button>
+            <button type="button" class="seg-btn" [class.active]="indentOption === '4'" (click)="setIndent('4')">
+              4 spaces
+            </button>
+            <button type="button" class="seg-btn" [class.active]="indentOption === 'tab'" (click)="setIndent('tab')">
+              Tabs
+            </button>
+            <button type="button" class="seg-btn" [class.active]="indentOption === 'min'" (click)="setIndent('min')">
+              Minify
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="toolbar-group">
         <button type="button" class="btn-secondary btn-sm" (click)="loadSample()">
-          <i class="fa-solid fa-flask"></i>
           <span>Sample</span>
         </button>
         <button type="button" class="btn-primary btn-sm" (click)="copy()" [disabled]="!formattedOutput">
@@ -75,83 +56,77 @@
     </div>
   </div>
 
-  <!-- Workstation Split Grid -->
-  <div class="row g-4">
-    <!-- Left: Raw Input Editor -->
-    <div class="col-lg-6 col-12">
-      <div class="tool-workspace-card h-100 d-flex flex-column">
-        <div class="d-flex align-items-center justify-content-between mb-2">
-          <div class="d-flex align-items-center gap-2">
-            <h3 class="panel-heading">JSON Input</h3>
-            <span class="byte-count">{{ rawJson.length }} characters</span>
-          </div>
-          <div class="d-flex gap-1">
-            <button type="button" class="btn-ghost btn-sm" (click)="paste()" title="Paste from clipboard">
-              <i class="fa-regular fa-paste"></i>
-              <span>Paste</span>
-            </button>
-            <button type="button" class="btn-ghost btn-sm" (click)="clear()" [disabled]="!rawJson" title="Clear input">
-              <i class="fa-regular fa-trash-can"></i>
-              <span>Clear</span>
-            </button>
-          </div>
+  <div class="tool-columns">
+    <section class="tool-workspace-card editor-card">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h3 class="panel-heading">Input</h3>
+          <span class="panel-meta font-mono">{{ rawJson.length }} chars</span>
         </div>
+        <div class="panel-actions">
+          <button type="button" class="btn-ghost btn-sm" (click)="paste()" title="Paste from clipboard">
+            <i class="fa-regular fa-paste"></i>
+            <span>Paste</span>
+          </button>
+          <button type="button" class="btn-ghost btn-sm" (click)="clear()" [disabled]="!rawJson" title="Clear input">
+            <i class="fa-regular fa-trash-can"></i>
+            <span>Clear</span>
+          </button>
+        </div>
+      </div>
 
-        @if (!isValidJson && errorMessage) {
-          <div class="error-banner mb-2">
-            <i class="fa-solid fa-circle-exclamation"></i>
-            <span>{{ errorMessage }}</span>
+      @if (!isValidJson && errorMessage) {
+        <div class="notice error">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <textarea
+        class="json-textarea font-mono"
+        rows="18"
+        [(ngModel)]="rawJson"
+        (ngModelChange)="onJsonInput()"
+        placeholder="Paste JSON"
+        spellcheck="false">
+      </textarea>
+    </section>
+
+    <section class="tool-workspace-card editor-card">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h3 class="panel-heading">
+            {{ viewMode === 'tree' ? 'Object tree' : 'Formatted JSON' }}
+          </h3>
+        </div>
+        @if (viewMode === 'raw') {
+          <span class="panel-meta font-mono">{{ indentLabel }}</span>
+        }
+      </div>
+
+      <div class="output-frame">
+        @if (parsedJsonObj !== null) {
+          @if (viewMode === 'tree') {
+            <div class="tree-viewer-box">
+              <ngx-json-viewer [json]="parsedJsonObj" [expanded]="true"></ngx-json-viewer>
+            </div>
+          } @else {
+            <textarea
+              class="json-textarea font-mono"
+              rows="18"
+              aria-label="Formatted JSON output"
+              [ngModel]="formattedOutput"
+              readonly
+              spellcheck="false">
+            </textarea>
+          }
+        } @else {
+          <div class="empty-output-box">
+            <i class="fa-solid fa-code empty-icon"></i>
+            <p>Formatted JSON appears here</p>
           </div>
         }
-
-        <div class="editor-frame flex-grow-1">
-          <textarea
-            class="json-textarea font-mono"
-            rows="18"
-            [(ngModel)]="rawJson"
-            (ngModelChange)="onJsonInput()"
-            placeholder="Paste or type raw JSON here..."
-            spellcheck="false">
-          </textarea>
-        </div>
       </div>
-    </div>
-
-    <!-- Right: Formatted Output / Tree Viewer -->
-    <div class="col-lg-6 col-12">
-      <div class="tool-workspace-card h-100 d-flex flex-column">
-        <div class="d-flex align-items-center justify-content-between mb-2">
-          <div class="d-flex align-items-center gap-2">
-            <h3 class="panel-heading">
-              {{ viewMode === 'tree' ? 'Interactive Object Tree' : 'Formatted Code' }}
-            </h3>
-          </div>
-          <span class="viewer-mode-label">{{ indentOption === 'min' ? 'Minified' : indentOption + ' indent' }}</span>
-        </div>
-
-        <div class="output-frame flex-grow-1">
-          @if (parsedJsonObj !== null) {
-            @if (viewMode === 'tree') {
-              <div class="tree-viewer-box">
-                <ngx-json-viewer [json]="parsedJsonObj" [expanded]="true"></ngx-json-viewer>
-              </div>
-            } @else {
-              <textarea
-                class="json-textarea font-mono"
-                rows="18"
-                [ngModel]="formattedOutput"
-                readonly
-                spellcheck="false">
-              </textarea>
-            }
-          } @else {
-            <div class="empty-output-box">
-              <i class="fa-solid fa-code text-muted mb-2" style="font-size: 28px;"></i>
-              <p class="m-0 text-muted">Valid formatted JSON will render here.</p>
-            </div>
-          }
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 </div>

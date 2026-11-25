@@ -2,7 +2,10 @@
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
     <a href="/" class="breadcrumb-link" (click)="navigateHome($event)">All tools</a>
     <span class="breadcrumb-separator" aria-hidden="true">/</span>
-    <span>{{ tool?.category }}</span>
+    <span class="breadcrumb-category">
+      <span class="cat-dot" [attr.data-cat]="categoryKey"></span>
+      <span>{{ tool?.category }}</span>
+    </span>
   </nav>
 
   <div class="header-main">
@@ -16,8 +19,8 @@
       class="favorite-btn"
       [class.active]="isFavorite()"
       (click)="toggleFavorite()"
-      [title]="isFavorite() ? 'Remove from pinned' : 'Pin to All tools'"
-      [attr.aria-label]="isFavorite() ? 'Remove from pinned' : 'Pin to All tools'"
+      [title]="isFavorite() ? 'Unpin tool' : 'Pin tool'"
+      [attr.aria-label]="isFavorite() ? 'Unpin tool' : 'Pin tool'"
       [attr.aria-pressed]="isFavorite()">
       <i [class]="isFavorite() ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
       <span>{{ isFavorite() ? 'Pinned' : 'Pin' }}</span>

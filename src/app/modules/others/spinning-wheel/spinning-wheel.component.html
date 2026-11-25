@@ -7,10 +7,10 @@
       <!-- Winner Celebration Alert -->
       @if (selectedValue && !isSpinning) {
         <div class="winner-banner w-100 mb-3 p-3 text-center rounded animate-fade-in">
-          <div class="text-xs text-uppercase fw-bold text-accent mb-1">
+          <div class="text-xs fw-medium text-accent mb-1">
             <i class="fa-solid fa-trophy text-amber me-1"></i> Result
           </div>
-          <div class="winner-name fs-4 fw-bold text-primary">{{ selectedValue }}</div>
+          <div class="winner-name fs-4 fw-medium text-primary">{{ selectedValue }}</div>
           <div class="mt-2">
             <button class="btn btn-sm btn-outline-danger" (click)="removeWinner()">
               <i class="fa-solid fa-trash me-1"></i> Remove from Entries
@@ -37,7 +37,7 @@
       <!-- Spin History Chips -->
       @if (history.length > 0) {
         <div class="mt-4 w-100 pt-3 border-top text-center">
-          <span class="text-xs text-muted text-uppercase fw-semibold me-2">Recent Winners:</span>
+          <span class="text-xs text-muted fw-semibold me-2">Recent Winners:</span>
           <div class="d-inline-flex flex-wrap gap-1 justify-content-center">
             @for (winner of history; track $index) {
               <span class="badge bg-subtle text-accent">{{ winner }}</span>
@@ -53,7 +53,7 @@
     <div class="hub-card p-4">
       <!-- Quick Presets -->
       <div class="mb-4 pb-3 border-bottom">
-        <label class="form-label text-xs fw-semibold text-muted text-uppercase mb-2">Quick Presets</label>
+        <label class="form-label text-xs fw-semibold text-muted mb-2">Quick Presets</label>
         <div class="d-flex flex-wrap gap-1">
           @for (preset of presets; track preset.name) {
             <button class="preset-pill" [disabled]="isSpinning" (click)="loadPreset(preset)">
@@ -65,7 +65,7 @@
 
       <!-- Entries Input & Controls -->
       <div class="d-flex justify-content-between align-items-center mb-2">
-        <label class="form-label text-xs fw-semibold text-muted text-uppercase mb-0">
+        <label class="form-label text-xs fw-semibold text-muted mb-0">
           Entries ({{ values.length }})
         </label>
         <div class="d-flex gap-1">

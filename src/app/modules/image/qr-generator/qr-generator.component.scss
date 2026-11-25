@@ -16,7 +16,7 @@
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: all var(--transition);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
     &:hover {
       background: var(--bg-surface-hover);
@@ -33,7 +33,7 @@
 
 .panel-heading {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0;
 }
@@ -59,7 +59,6 @@
 
   &:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-subtle);
   }
 }
 

@@ -33,7 +33,7 @@
   .mat-calendar-body-today:not(.mat-calendar-body-selected) {
     border-color: var(--accent);
     background-color: var(--accent-subtle);
-    font-weight: 700;
+    font-weight: 500;
     color: var(--accent) !important;
   }
 
@@ -58,7 +58,7 @@
 }
 
 .month-card {
-  transition: all var(--transition);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
   &.current-month-card {
     border-color: var(--accent);
@@ -67,7 +67,6 @@
 
   &:hover {
     border-color: var(--border-focus);
-    transform: translateY(-2px);
   }
 }
 

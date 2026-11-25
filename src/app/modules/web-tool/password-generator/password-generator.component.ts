@@ -41,9 +41,9 @@ export class PasswordGeneratorComponent implements OnInit {
   history: string[] = [];
 
   readonly presets = [
-    { name: 'Maximum Security', length: 24, upper: true, lower: true, num: true, sym: true },
-    { name: 'Standard Strong', length: 16, upper: true, lower: true, num: true, sym: true },
-    { name: 'Simple Alphanumeric', length: 12, upper: true, lower: true, num: true, sym: false },
+    { name: 'Maximum security', length: 24, upper: true, lower: true, num: true, sym: true },
+    { name: 'Standard strong', length: 16, upper: true, lower: true, num: true, sym: true },
+    { name: 'Alphanumeric', length: 12, upper: true, lower: true, num: true, sym: false },
     { name: 'Numeric PIN', length: 6, upper: false, lower: false, num: true, sym: false }
   ];
 
@@ -51,6 +51,16 @@ export class PasswordGeneratorComponent implements OnInit {
 
   ngOnInit(): void {
     this.generatePassword();
+  }
+
+  isPresetActive(preset: typeof this.presets[0]): boolean {
+    return (
+      this.passwordLength === preset.length &&
+      this.hasUppercase === preset.upper &&
+      this.hasLowerCase === preset.lower &&
+      this.hasNumber === preset.num &&
+      this.hasSpecialChar === preset.sym
+    );
   }
 
   generatePassword(): void {
@@ -85,7 +95,7 @@ export class PasswordGeneratorComponent implements OnInit {
 
     if (!charset) {
       this.password = '';
-      this.passStrength = { name: 'No Character Types Selected', color: 'var(--error)', score: 0, entropy: 0 };
+      this.passStrength = { name: 'No character types selected', color: 'var(--error)', score: 0, entropy: 0 };
       return;
     }
 
@@ -97,7 +107,6 @@ export class PasswordGeneratorComponent implements OnInit {
       result.push(charset[array[i] % charset.length]);
     }
 
-    // Shuffle characters
     for (let i = result.length - 1; i > 0; i--) {
       const j = array[i] % (i + 1);
       [result[i], result[j]] = [result[j], result[i]];
@@ -121,12 +130,12 @@ export class PasswordGeneratorComponent implements OnInit {
     const entropy = Math.round(this.passwordLength * (Math.log(poolSize || 1) / Math.LN2));
 
     let score = 1;
-    let name = 'Very Weak';
+    let name = 'Very weak';
     let color = 'var(--error)';
 
     if (entropy >= 80) {
       score = 5;
-      name = 'Very Strong';
+      name = 'Very strong';
       color = 'var(--success)';
     } else if (entropy >= 60) {
       score = 4;
@@ -157,6 +166,6 @@ export class PasswordGeneratorComponent implements OnInit {
   copyString(val: string): void {
     if (!val) return;
     copyToClipboard(val);
-    this.snackBar.open('Password copied to clipboard!', '', { duration: 2000 });
+    this.snackBar.open('Password copied', '', { duration: 2000 });
   }
 }

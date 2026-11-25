@@ -102,7 +102,7 @@ export class ImgToPdfComponent {
       }
 
       pdf.save(`compiled-document-${Date.now()}.pdf`);
-      this.snackBar.open('PDF generated and downloaded successfully!', '', { duration: 2500 });
+      this.snackBar.open('PDF generated and downloaded', '', { duration: 2500 });
     } catch (e: any) {
       this.snackBar.open(`Failed to generate PDF: ${e.message}`, '', { duration: 3000 });
     } finally {

@@ -1,16 +1,17 @@
 <div class="top-menu-wrapper">
   <button class="search-button" (click)="showSearchResult.emit()" type="button" aria-label="Search tools">
     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-    <span class="search-label">Search tools</span>
+    <span class="search-label">Find a tool</span>
     <kbd class="search-shortcut">{{ shortcutLabel }}</kbd>
   </button>
 
   <button
-    class="header-action-btn"
+    class="theme-toggle-btn"
     (click)="toggleTheme()"
     type="button"
     [title]="themeService.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
     [attr.aria-label]="themeService.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">
     <i [class]="themeService.isDark() ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
+    <span class="theme-label">{{ themeService.isDark() ? 'Light' : 'Dark' }}</span>
   </button>
 </div>

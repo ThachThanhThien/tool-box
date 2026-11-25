@@ -1,41 +1,40 @@
 .modern-uploader-container {
-  border: 2px dashed var(--border-default);
+  border: 1px dashed var(--border-hover);
   border-radius: var(--radius-lg);
   padding: 32px 20px;
   text-align: center;
   background: var(--bg-surface);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 
   &:hover,
   &.dragging {
     border-color: var(--accent);
     background: var(--bg-surface-hover);
-    box-shadow: 0 0 0 4px var(--accent-subtle);
   }
 
   .uploader-icon-wrap {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
     background: var(--accent-subtle);
     color: var(--accent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 18px;
     margin-bottom: 12px;
   }
 
   .uploader-title {
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--text-primary);
     margin-bottom: 4px;
   }
 
   .uploader-desc {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--text-muted);
     margin-bottom: 12px;
   }
@@ -52,8 +51,8 @@
   .file-chip {
     display: inline-flex;
     align-items: center;
-    padding: 5px 12px;
-    border-radius: var(--radius-full);
+    padding: 4px 12px;
+    border-radius: var(--radius-md);
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     font-size: 12px;
@@ -65,8 +64,8 @@
 
     .file-size {
       color: var(--text-muted);
-      margin-left: 5px;
-      font-size: 11px;
+      margin-left: 6px;
+      font-size: 12px;
     }
   }
 }

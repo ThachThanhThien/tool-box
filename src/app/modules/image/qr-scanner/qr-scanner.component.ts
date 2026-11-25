@@ -42,7 +42,7 @@ export class QrScannerComponent {
   onCodeScanned(result: string): void {
     if (result && result !== this.scannedContent) {
       this.handleResult(result);
-      this.snackBar.open('QR code detected successfully!', '', { duration: 2000 });
+      this.snackBar.open('QR code detected', '', { duration: 2000 });
     }
   }
 
@@ -99,7 +99,7 @@ export class QrScannerComponent {
 
         if (code) {
           this.handleResult(code.data);
-          this.snackBar.open('QR code detected from image!', '', { duration: 2000 });
+          this.snackBar.open('QR code detected from image', '', { duration: 2000 });
         } else {
           this.scannedContent = null;
           this.snackBar.open('No QR code could be found in the image. Try another image.', '', { duration: 3000 });
