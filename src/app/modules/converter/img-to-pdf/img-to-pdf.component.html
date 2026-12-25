@@ -57,21 +57,106 @@
 
     <!-- Image Pages Grid -->
     <div class="tool-workspace-card">
-      <h3 class="panel-heading mb-3">Selected Images ({{ images.length }})</h3>
+      <div class="grid-header mb-3">
+        <div class="grid-header-left">
+          <h3 class="panel-heading">Selected Images ({{ images.length }})</h3>
+          @if (images.length > 1) {
+            <span class="reorder-hint">
+              <i class="fa-solid fa-grip-vertical"></i>
+              Drag to reorder or use arrows
+            </span>
+          }
+        </div>
+
+        @if (images.length > 1) {
+          <div class="sort-actions">
+            <button
+              type="button"
+              class="btn-ghost btn-sm"
+              (click)="sortByName('asc')"
+              [disabled]="isGenerating"
+              title="Sort by filename ascending (natural order)">
+              <i class="fa-solid fa-arrow-down-a-z"></i>
+              <span>A–Z</span>
+            </button>
+            <button
+              type="button"
+              class="btn-ghost btn-sm"
+              (click)="sortByName('desc')"
+              [disabled]="isGenerating"
+              title="Sort by filename descending (natural order)">
+              <i class="fa-solid fa-arrow-up-z-a"></i>
+              <span>Z–A</span>
+            </button>
+            <button
+              type="button"
+              class="btn-ghost btn-sm"
+              (click)="reverseOrder()"
+              [disabled]="isGenerating"
+              title="Reverse current page order">
+              <i class="fa-solid fa-arrow-right-arrow-left"></i>
+              <span>Reverse</span>
+            </button>
+          </div>
+        }
+      </div>
 
       <div class="row g-3">
-        @for (item of images; track item.url; let idx = $index) {
+        @for (item of images; track item.id; let idx = $index; let isFirst = $first; let isLast = $last) {
           <div class="col-lg-3 col-md-4 col-sm-6 col-12">
-            <div class="img-preview-card hub-card">
-              <div class="card-img-wrap" (click)="docPreview.show(item.url)">
-                <img [src]="item.url" [alt]="item.file.name" class="img-fluid">
+            <div
+              class="img-preview-card hub-card"
+              [attr.draggable]="!isGenerating"
+              [class.is-dragging]="draggedIndex === idx"
+              [class.drag-over-before]="dragOverIndex === idx && dragOverPosition === 'before'"
+              [class.drag-over-after]="dragOverIndex === idx && dragOverPosition === 'after'"
+              (dragstart)="onDragStart($event, idx)"
+              (dragover)="onDragOver($event, idx)"
+              (dragleave)="onDragLeave($event, idx)"
+              (drop)="onDrop($event, idx)"
+              (dragend)="onDragEnd()">
+              <div class="card-top-bar">
+                <div class="card-order-left">
+                  <span class="drag-handle" title="Drag to reorder">
+                    <i class="fa-solid fa-grip-vertical"></i>
+                  </span>
+                  <span class="page-num-pill font-mono">#{{ idx + 1 }}</span>
+                </div>
+                <div class="card-actions" (mousedown)="$event.stopPropagation()">
+                  <button
+                    type="button"
+                    class="card-action-btn"
+                    (click)="moveLeft(idx)"
+                    [disabled]="isFirst || isGenerating"
+                    title="Move page earlier"
+                    aria-label="Move page earlier">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="card-action-btn"
+                    (click)="moveRight(idx)"
+                    [disabled]="isLast || isGenerating"
+                    title="Move page later"
+                    aria-label="Move page later">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="card-action-btn remove-btn"
+                    (click)="removeImage(idx)"
+                    [disabled]="isGenerating"
+                    title="Remove this page"
+                    aria-label="Remove this page">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-img-wrap" (click)="docPreview.show(item.url)" title="Click to preview">
+                <img [src]="item.url" [alt]="item.file.name" class="img-fluid" draggable="false">
               </div>
               <div class="card-meta-bar">
-                <span class="page-num-pill font-mono">#{{ idx + 1 }}</span>
-                <span class="file-name-text text-truncate">{{ item.file.name }}</span>
-                <button type="button" class="remove-btn" (click)="removeImage(idx)" title="Remove this page">
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
+                <span class="file-name-text text-truncate" [title]="item.file.name">{{ item.file.name }}</span>
               </div>
             </div>
           </div>
